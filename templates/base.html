@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}Sahabat Lansia{% endblock %}
+    </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a class="brand" href="{{ url_for('dashboard') }}">
+            Sahabat Lansia
+        </a>
+
+        <nav>
+            <a href="{{ url_for('dashboard') }}">Home</a>
+            <a href="{{ url_for('learning.index') }}">App Tutorials</a>
+            <a href="{{ url_for('news.index') }}">News &amp; Safety</a>
+            <a href="{{ url_for('auth.login') }}">Log In</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        Sahabat Lansia &copy; 2026
+    </footer>
+
+    {% block extra_js %}{% endblock %}
+
+</body>
+</html>
