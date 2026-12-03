@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}
+News &amp; Safety - Sahabat Lansia
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/news.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="news_page">
+
+    <div class="news_nav_row">
+        <a class="news_btn_back"
+           href="{{ url_for('dashboard') }}">
+            &larr; Back to Home
+        </a>
+    </div>
+
+    <header class="news_header">
+        <h1 class="news_title">News &amp; Safety</h1>
+        <p class="news_subtitle">
+            Read trusted alerts and simple tips to stay safe from online scams and digital risks.
+        </p>
+    </header>
+
+    {% if news_list %}
+    <section class="news_list" aria-label="Curated safety articles">
+        {% for article in news_list %}
+        <article class="news_card">
+            <div class="news_badge_row">
+                <span class="news_badge {{ article.category_badge_class }}">
+                    {{ article.category_label }}
+                </span>
+            </div>
+
+            <h2 class="news_card_title">{{ article.title }}</h2>
+
+            <p class="news_card_summary">{{ article.summary }}</p>
+
+            <div class="news_card_footer">
+                <p class="news_card_meta">
+                    Source: {{ article.source_name }} &bull; {{ article.formatted_date }}
+                </p>
+
+                <a class="news_btn_primary"
+                   href="{{ url_for('news.detail', article_id=article.id) }}">
+                    Read More &rarr;
+                </a>
+            </div>
+        </article>
+        {% endfor %}
+    </section>
+    {% else %}
+    <section class="news_empty_card" aria-live="polite">
+        <h2 class="news_empty_title">No Articles Available Yet</h2>
+        <p class="news_empty_text">
+            Curated safety news and alerts will appear here soon. Please check back later or return to Home.
+        </p>
+        <a class="news_btn_primary"
+           href="{{ url_for('dashboard') }}">
+            &larr; Back to Home
+        </a>
+    </section>
+    {% endif %}
+
+</div>
+{% endblock %}
