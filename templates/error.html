@@ -1,0 +1,25 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+{{ error_title }} - Sahabat Lansia
+{% endblock %}
+
+{% block content %}
+
+<section class="auth_card">
+
+    <h1>{{ error_code }}</h1>
+
+    <h2>{{ error_title }}</h2>
+
+    <p>{{ error_message }}</p>
+
+    <a class="button"
+       href="{{ url_for('dashboard') }}">
+        Return Home
+    </a>
+
+</section>
+
+{% endblock %}

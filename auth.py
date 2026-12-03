@@ -1,6 +1,7 @@
 
 import sqlite3
 
+from functools import wraps
 
 from flask import (
     Blueprint,
@@ -9,9 +10,10 @@ from flask import (
     redirect,
     url_for,
     flash,
-    session
+    session,
+    g,
+    abort
 )
-
 
 from werkzeug.security import (
     generate_password_hash,
@@ -21,7 +23,69 @@ from werkzeug.security import (
 from database import get_db
 
 
+
 auth_bp = Blueprint("auth", __name__)
+
+
+@auth_bp.before_app_request
+def load_logged_in_user():
+    user_id = session.get("user_id")
+
+    g.user = None
+
+    if user_id is not None:
+        db = get_db()
+
+        g.user = db.execute(
+            """
+            SELECT id, username, role
+            FROM users
+            WHERE id = ?
+            """,
+            (user_id,)
+        ).fetchone()
+
+        if g.user is None:
+            session.clear()
+
+        else:
+            session["username"] = g.user["username"]
+            session["role"] = g.user["role"]
+
+
+def login_required(view):
+    @wraps(view)
+    def wrapped_view(*args, **kwargs):
+        if g.user is None:
+            flash(
+                "Please log in to continue.",
+                "error"
+            )
+
+            return redirect(url_for("auth.login"))
+
+        return view(*args, **kwargs)
+
+    return wrapped_view
+
+
+def admin_required(view):
+    @wraps(view)
+    def wrapped_view(*args, **kwargs):
+        if g.user is None:
+            flash(
+                "Please log in to continue.",
+                "error"
+            )
+
+            return redirect(url_for("auth.login"))
+
+        if g.user["role"] != "admin":
+            abort(403)
+
+        return view(*args, **kwargs)
+
+    return wrapped_view
 
 
 @auth_bp.route("/register", methods=["GET", "POST"])
