@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}App Tutorials - Sahabat Lansia{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/learning.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="learning" aria-labelledby="learning_title">
+    <header class="learning_header">
+        <h1 id="learning_title">App Tutorials</h1>
+        <p>Choose an app to learn how to use it on your Android phone.</p>
+    </header>
+
+    {% if apps %}
+    <ul class="learning_app_grid" role="list">
+        {% for app in apps %}
+        <li>
+            <a class="learning_app_card" href="{{ url_for('learning.apps', app_id=app.id) }}">
+                {% if app.icon %}
+                <img class="learning_app_icon" src="{{ url_for('static', filename=app.icon) }}" alt="">
+                {% endif %}
+                <div>
+                    <h2>{{ app.name }}</h2>
+                    <p>{{ app.description }}</p>
+                </div>
+            </a>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p>No app tutorials are available yet.</p>
+    {% endif %}
+</section>
+{% endblock %}

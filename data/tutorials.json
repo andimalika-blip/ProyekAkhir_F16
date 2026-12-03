@@ -1,0 +1,334 @@
+[
+  {
+    "id": "whatsapp",
+    "name": "WhatsApp",
+    "description": "Send messages and photos, and make calls to people you know.",
+    "icon": "",
+    "tutorials": [
+      {
+        "id": "whatsapp_send_message_photo",
+        "title": "Send a message and a photo",
+        "steps": [
+          {
+            "text": "Open WhatsApp and tap Chats.",
+            "image": ""
+          },
+          {
+            "text": "Tap the name of the person you want to message. If you have no chat with them yet, tap New chat, the speech bubble with a plus sign. Then choose their name.",
+            "image": ""
+          },
+          {
+            "text": "Tap the message box at the bottom. Type your message, then tap Send, the paper plane button.",
+            "image": ""
+          },
+          {
+            "text": "To add a photo, tap the paper clip next to the message box. Tap Gallery.",
+            "image": ""
+          },
+          {
+            "text": "Choose a photo from your phone. Check the photo and the person's name before you send it.",
+            "image": ""
+          },
+          {
+            "text": "Tap the Send button below the photo.",
+            "image": ""
+          }
+        ]
+      },
+      {
+        "id": "whatsapp_make_video_call",
+        "title": "Make a video call",
+        "steps": [
+          {
+            "text": "Open WhatsApp and tap Chats.",
+            "image": ""
+          },
+          {
+            "text": "Open the chat with the person you want to call.",
+            "image": ""
+          },
+          {
+            "text": "Tap the video camera button at the top of the chat.",
+            "image": ""
+          },
+          {
+            "text": "If WhatsApp asks you to start the call, tap Call. Wait for the person to answer.",
+            "image": ""
+          },
+          {
+            "text": "When you are done, tap the red phone button to end the call.",
+            "image": ""
+          }
+        ]
+      },
+      {
+        "id": "whatsapp_block_suspicious_number",
+        "title": "Block a suspicious number",
+        "steps": [
+          {
+            "text": "Open WhatsApp and tap Chats. Open the chat from the number you want to block. Leave any links in the chat alone.",
+            "image": ""
+          },
+          {
+            "text": "Tap the three dots at the top right of the chat.",
+            "image": ""
+          },
+          {
+            "text": "Tap More, then tap Block.",
+            "image": ""
+          },
+          {
+            "text": "If you think the chat is a scam, check the box next to Report to WhatsApp if you see it.",
+            "image": ""
+          },
+          {
+            "text": "Tap Block again to confirm. This stops calls and direct messages from that number on WhatsApp.",
+            "image": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "youtube",
+    "name": "YouTube",
+    "description": "Find videos to watch and follow the channels you like.",
+    "icon": "",
+    "tutorials": [
+      {
+        "id": "youtube_find_video",
+        "title": "Find a video",
+        "steps": [
+          {
+            "text": "Open the YouTube app.",
+            "image": ""
+          },
+          {
+            "text": "Tap the Search button, which looks like a magnifying glass.",
+            "image": ""
+          },
+          {
+            "text": "Type what you want to watch, such as how to grow orchids.",
+            "image": ""
+          },
+          {
+            "text": "Tap the search button on your keyboard to see the results.",
+            "image": ""
+          },
+          {
+            "text": "Tap a video's picture or title to play it.",
+            "image": ""
+          }
+        ]
+      },
+      {
+        "id": "youtube_adjust_video_display",
+        "title": "Make a video easier to see",
+        "steps": [
+          {
+            "text": "Open a video in the YouTube app.",
+            "image": ""
+          },
+          {
+            "text": "Tap once on the video to show its buttons.",
+            "image": ""
+          },
+          {
+            "text": "Tap Full screen, the button with four corners at the bottom of the video. Turn your phone sideways if needed.",
+            "image": ""
+          },
+          {
+            "text": "To read the words on the screen, tap the video again and tap CC if you see it.",
+            "image": ""
+          },
+          {
+            "text": "To go back to the smaller view, tap the video and then tap Exit full screen at the bottom.",
+            "image": ""
+          }
+        ]
+      },
+      {
+        "id": "youtube_subscribe_channel",
+        "title": "Subscribe to a channel",
+        "steps": [
+          {
+            "text": "Open YouTube. If you are signed out, sign in with your Google Account.",
+            "image": ""
+          },
+          {
+            "text": "Open a video from a channel you want to follow.",
+            "image": ""
+          },
+          {
+            "text": "Below the video, tap Subscribe. This button is free to use.",
+            "image": ""
+          },
+          {
+            "text": "To find new videos from channels you follow, go to Subscriptions. You may see it called Subs.",
+            "image": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "google_maps",
+    "name": "Google Maps",
+    "description": "Find places, plan a trip, and share your location with a family member you trust.",
+    "icon": "",
+    "tutorials": [
+      {
+        "id": "google_maps_find_a_place",
+        "title": "Find a place",
+        "steps": [
+          {
+            "text": "Open Google Maps on your Android phone.",
+            "image": ""
+          },
+          {
+            "text": "Tap the search box at the top of the screen.",
+            "image": ""
+          },
+          {
+            "text": "Type a place name or an address. Add the city if several places have the same name.",
+            "image": ""
+          },
+          {
+            "text": "Tap the matching result. Check the address below the place name to make sure it is the place you want.",
+            "image": ""
+          }
+        ]
+      },
+      {
+        "id": "google_maps_get_directions",
+        "title": "Get directions",
+        "steps": [
+          {
+            "text": "Open Google Maps and find the place you want to visit.",
+            "image": ""
+          },
+          {
+            "text": "Tap Directions on the place's card.",
+            "image": ""
+          },
+          {
+            "text": "Check the starting point. To start somewhere else, tap Your location and enter a different address.",
+            "image": ""
+          },
+          {
+            "text": "Pick how you want to travel, such as walking, driving, or public transport.",
+            "image": ""
+          },
+          {
+            "text": "Check the travel time and the route on the map. If Start is available, tap it for step-by-step directions when you are ready.",
+            "image": ""
+          }
+        ]
+      },
+      {
+        "id": "google_maps_share_location",
+        "title": "Share your location with family",
+        "steps": [
+          {
+            "text": "Save a trusted family member's Gmail address in your Google Contacts. Open Google Maps and make sure you are signed in.",
+            "image": ""
+          },
+          {
+            "text": "Tap your profile picture or the letter in the top corner. Select Location sharing, then New share.",
+            "image": ""
+          },
+          {
+            "text": "Choose a short time limit, such as one hour.",
+            "image": ""
+          },
+          {
+            "text": "Tap your family member's profile. Confirm the name before tapping Share. Share with that person directly and keep location links private.",
+            "image": ""
+          },
+          {
+            "text": "To stop early, return to Location sharing. Tap your family member's profile, then tap Stop.",
+            "image": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "google_chrome",
+    "name": "Google Chrome",
+    "description": "Look up information, open a website, and learn what to do when Chrome shows a warning.",
+    "icon": "",
+    "tutorials": [
+      {
+        "id": "google_chrome_search_for_information",
+        "title": "Search for information",
+        "steps": [
+          {
+            "text": "Open Chrome on your Android phone.",
+            "image": ""
+          },
+          {
+            "text": "Tap the address bar. This is the box where you type.",
+            "image": ""
+          },
+          {
+            "text": "Type a few words about what you need, such as weather in Jakarta.",
+            "image": ""
+          },
+          {
+            "text": "Tap Go or the arrow on your keyboard to see the results.",
+            "image": ""
+          },
+          {
+            "text": "Read the titles and website names. Tap a result from a source you recognize.",
+            "image": ""
+          }
+        ]
+      },
+      {
+        "id": "google_chrome_open_a_website",
+        "title": "Open a website",
+        "steps": [
+          {
+            "text": "Open Chrome and tap the address bar.",
+            "image": ""
+          },
+          {
+            "text": "Type a web address you know and trust. For practice, type https://example.com.",
+            "image": ""
+          },
+          {
+            "text": "Check the spelling. Then tap Go or the arrow on your keyboard.",
+            "image": ""
+          },
+          {
+            "text": "Wait for the page to open. Check that the site name in the address bar matches the one you intended to visit.",
+            "image": ""
+          }
+        ]
+      },
+      {
+        "id": "google_chrome_recognize_security_warnings",
+        "title": "Respond to a security warning",
+        "steps": [
+          {
+            "text": "Look for a red warning screen or a message like \"Your connection is not private\" or \"Not secure\".",
+            "image": ""
+          },
+          {
+            "text": "Use your phone's Back button or gesture to leave the page. If it stays open, close the tab.",
+            "image": ""
+          },
+          {
+            "text": "Keep your password, card details, and one-time codes private. Leave any file the site offers unopened.",
+            "image": ""
+          },
+          {
+            "text": "If you still need the service, open its official app or type a web address you already trust. Ask someone you trust for help if you are unsure.",
+            "image": ""
+          }
+        ]
+      }
+    ]
+  }
+]
