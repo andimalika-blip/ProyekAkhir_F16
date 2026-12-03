@@ -1,16 +1,20 @@
 from datetime import datetime
 from functools import wraps
 import os
+import re
 import sqlite3
 
 from flask import (
     Blueprint,
-    abort,
     current_app,
+    flash,
     g,
+    get_flashed_messages,
     has_app_context,
+    redirect,
     render_template,
-    render_template_string,
+    request,
+    url_for,
 )
 
 try:
@@ -44,6 +48,15 @@ category_meta = {
         "badge_class": "news_badge_keamanan",
     },
 }
+
+filter_categories = [
+    {"value": "all", "label": "All"},
+    {"value": "scam", "label": "Scam Alerts"},
+    {"value": "judol", "label": "Online Gambling"},
+    {"value": "keamanan", "label": "Digital Safety"},
+]
+
+allowed_category_values = {item["value"] for item in filter_categories}
 
 # Verified starter articles from official Indonesian agencies (OJK, Komdigi, BSSN).
 # Ordered oldest to newest so ORDER BY id DESC displays the latest advisory first.
@@ -129,50 +142,6 @@ sample_articles = [
 ]
 
 has_seeded_on_startup = False
-
-detail_placeholder_template = """
-{% extends "base.html" %}
-
-{% block title %}
-{{ article.title }} - Sahabat Lansia
-{% endblock %}
-
-{% block extra_css %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/news.css') }}">
-{% endblock %}
-
-{% block content %}
-<div class="news_page">
-    <div class="news_nav_row">
-        <a class="news_btn_back" href="{{ url_for('news.index') }}">
-            &larr; Back to News &amp; Safety
-        </a>
-    </div>
-
-    <article class="news_card">
-        <div class="news_badge_row">
-            <span class="news_badge {{ article.category_badge_class }}">
-                {{ article.category_label }}
-            </span>
-        </div>
-
-        <h1 class="news_title">{{ article.title }}</h1>
-
-        <p class="news_card_meta">
-            Source: {{ article.source_name }} &bull; {{ article.formatted_date }}
-        </p>
-
-        <p class="news_placeholder_note">
-            The full article page is coming soon. Please return to the News &amp; Safety list to browse other safety updates.
-        </p>
-
-        <a class="news_btn_primary" href="{{ url_for('news.index') }}">
-            &larr; Back to News &amp; Safety
-        </a>
-    </article>
-</div>
-{% endblock %}
-"""
 
 
 def get_fallback_db_path():
@@ -278,10 +247,57 @@ def format_published_date(date_text):
         return date_text or ""
 
 
+def split_article_content(content_text):
+    """Separate main body paragraphs from the embedded Prevention Tips section."""
+    if not content_text:
+        return [], []
+
+    marker_match = re.search(
+        r"(?im)^prevention tips:\s*$",
+        content_text,
+    )
+    if marker_match:
+        body_raw = content_text[:marker_match.start()].strip()
+        tips_raw = content_text[marker_match.end():].strip()
+    else:
+        body_raw = content_text.strip()
+        tips_raw = ""
+
+    body_paragraphs = [
+        line.strip()
+        for line in body_raw.splitlines()
+        if line.strip()
+    ]
+
+    prevention_tips = []
+    for line in tips_raw.splitlines():
+        cleaned = line.strip()
+        if not cleaned:
+            continue
+        cleaned = re.sub(r"^[-*\u2022]\s*", "", cleaned)
+        if cleaned:
+            prevention_tips.append(cleaned)
+
+    return body_paragraphs, prevention_tips
+
+
+def get_safe_source_url(url_text):
+    """Allow only http(s) URLs for clickable external source links."""
+    cleaned = (url_text or "").strip()
+    if cleaned.startswith("https://") or cleaned.startswith("http://"):
+        return cleaned
+    return ""
+
+
 def build_article_view(row):
     """Map a SQLite article row to template-friendly dictionary fields."""
     category_key = row["category"]
     meta = category_meta.get(category_key, category_meta["keamanan"])
+    row_keys = row.keys()
+    content_text = row["content"] if "content" in row_keys else ""
+    source_url = row["source_url"] if "source_url" in row_keys else ""
+    body_paragraphs, prevention_tips = split_article_content(content_text)
+
     return {
         "id": row["id"],
         "title": row["title"],
@@ -289,10 +305,26 @@ def build_article_view(row):
         "category_label": meta["label"],
         "category_badge_class": meta["badge_class"],
         "summary": row["summary"],
+        "content": content_text,
+        "body_paragraphs": body_paragraphs,
+        "prevention_tips": prevention_tips,
         "source_name": row["source_name"],
+        "source_url": get_safe_source_url(source_url),
         "published_at": row["published_at"],
         "formatted_date": format_published_date(row["published_at"]),
     }
+
+
+def collect_notice_messages():
+    """Read Flask flash messages safely without failing before SECRET_KEY is set."""
+    messages = []
+    if has_app_context() and current_app.secret_key:
+        messages.extend(get_flashed_messages(with_categories=True))
+
+    if not messages and request.args.get("notice") == "not_found":
+        messages.append(("warning", "Article not found."))
+
+    return messages
 
 
 @news_bp.before_request
@@ -308,34 +340,64 @@ def prepare_articles_storage():
 @news_bp.route("/")
 @login_required
 def index():
-    """Display the curated News & Safety article list ordered newest first."""
+    """Display the curated News & Safety list with optional category filtering."""
+    raw_category = request.args.get("category", "all").strip().lower()
+    selected_category = (
+        raw_category if raw_category in allowed_category_values else "all"
+    )
+
     conn, should_close = get_db_connection()
     try:
-        rows = conn.execute(
-            """
-            SELECT
-                id,
-                title,
-                category,
-                summary,
-                source_name,
-                published_at
-            FROM articles
-            ORDER BY id DESC
-            """
-        ).fetchall()
+        if selected_category == "all":
+            rows = conn.execute(
+                """
+                SELECT
+                    id,
+                    title,
+                    category,
+                    summary,
+                    source_name,
+                    published_at
+                FROM articles
+                ORDER BY id DESC
+                """
+            ).fetchall()
+        else:
+            rows = conn.execute(
+                """
+                SELECT
+                    id,
+                    title,
+                    category,
+                    summary,
+                    source_name,
+                    published_at
+                FROM articles
+                WHERE category = ?
+                ORDER BY id DESC
+                """,
+                (selected_category,),
+            ).fetchall()
     finally:
         if should_close:
             conn.close()
 
     news_list = [build_article_view(row) for row in rows]
-    return render_template("news/index.html", news_list=news_list)
+    flash_messages = collect_notice_messages()
+
+    return render_template(
+        "news/index.html",
+        news_list=news_list,
+        selected_category=selected_category,
+        categories=filter_categories,
+        flash_messages=flash_messages,
+    )
 
 
 @news_bp.route("/<int:article_id>")
 @login_required
 def detail(article_id):
-    """Safe Commit 1 placeholder for individual article detail links."""
+    """Display the full curated article detail page or redirect cleanly if missing."""
     conn, should_close = get_db_connection()
     try:
         row = conn.execute(
@@ -345,8 +407,11 @@ def detail(article_id):
                 title,
                 category,
                 summary,
+                content,
                 source_name,
-                published_at
+                source_url,
+                published_at,
+                created_at
             FROM articles
             WHERE id = ?
             """,
@@ -357,7 +422,10 @@ def detail(article_id):
             conn.close()
 
     if row is None:
-        abort(404)
+        if has_app_context() and current_app.secret_key:
+            flash("Article not found.", "warning")
+            return redirect(url_for("news.index"))
+        return redirect(url_for("news.index", notice="not_found"))
 
     article = build_article_view(row)
-    return render_template_string(detail_placeholder_template, article=article)
+    return render_template("news/detail.html", article=article)

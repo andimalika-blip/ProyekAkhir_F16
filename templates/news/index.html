@@ -26,6 +26,25 @@ News &amp; Safety - Sahabat Lansia
         </p>
     </header>
 
+    {% if flash_messages %}
+    <div class="news_alert_stack" role="alert">
+        {% for message_category, message_text in flash_messages %}
+        <p class="news_alert_box">{{ message_text }}</p>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <nav class="news_filter_bar" aria-label="Filter articles by category">
+        {% for item in categories %}
+            {% set is_active = (item.value == selected_category) %}
+            <a class="news_filter_btn{% if is_active %} news_filter_active{% endif %}"
+               href="{{ url_for('news.index') if item.value == 'all' else url_for('news.index', category=item.value) }}"
+               {% if is_active %}aria-current="page"{% endif %}>
+                {% if is_active %}&#10003; {% endif %}{{ item.label }}
+            </a>
+        {% endfor %}
+    </nav>
+
     {% if news_list %}
     <section class="news_list" aria-label="Curated safety articles">
         {% for article in news_list %}
@@ -52,6 +71,17 @@ News &amp; Safety - Sahabat Lansia
             </div>
         </article>
         {% endfor %}
+    </section>
+    {% elif selected_category != 'all' %}
+    <section class="news_empty_card" aria-live="polite">
+        <h2 class="news_empty_title">No Articles in This Category Yet</h2>
+        <p class="news_empty_text">
+            There are no safety articles for this category right now. Tap the button below to view all available articles.
+        </p>
+        <a class="news_btn_primary"
+           href="{{ url_for('news.index') }}">
+            Show All Articles
+        </a>
     </section>
     {% else %}
     <section class="news_empty_card" aria-live="polite">
