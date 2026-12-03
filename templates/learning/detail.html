@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}{{ tutorial.title }} - Sahabat Lansia{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/learning.css') }}">
+{% endblock %}
+
+{% block content %}
+<article class="learning learning_reading" aria-labelledby="learning_title">
+    <a class="learning_back" href="{{ url_for('learning.apps', app_id=selected_app.id) }}">
+        Back to {{ selected_app.name }} Tutorials
+    </a>
+
+    <header class="learning_header">
+        <h1 id="learning_title">{{ tutorial.title }}</h1>
+    </header>
+
+    <ol class="learning_steps">
+        {% for step in tutorial.steps %}
+        <li>
+            <p>{{ step.text }}</p>
+            {% if step.image %}
+            <img src="{{ url_for('static', filename=step.image) }}" alt="" loading="lazy">
+            {% endif %}
+        </li>
+        {% endfor %}
+    </ol>
+
+    {% if previous_tutorial or next_tutorial %}
+    <nav class="learning_tutorial_nav" aria-label="More {{ selected_app.name }} tutorials">
+        {% if previous_tutorial %}
+        <a class="learning_lesson_link" rel="prev" href="{{ url_for('learning.detail', tutorial_id=previous_tutorial.id) }}">
+            <strong>Previous</strong>
+            {{ previous_tutorial.title }}
+        </a>
+        {% endif %}
+        {% if next_tutorial %}
+        <a class="learning_lesson_link" rel="next" href="{{ url_for('learning.detail', tutorial_id=next_tutorial.id) }}">
+            <strong>Next</strong>
+            {{ next_tutorial.title }}
+        </a>
+        {% endif %}
+    </nav>
+    {% endif %}
+</article>
+{% endblock %}

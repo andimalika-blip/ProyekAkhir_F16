@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}{{ selected_app.name }} Tutorials - Sahabat Lansia{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/learning.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="learning learning_reading" aria-labelledby="learning_title">
+    <a class="learning_back" href="{{ url_for('learning.index') }}">Back to App Tutorials</a>
+
+    <header class="learning_header">
+        <h1 id="learning_title">{{ selected_app.name }} Tutorials</h1>
+        <p>Choose what you want to learn.</p>
+    </header>
+
+    {% if selected_app.tutorials %}
+    <ul class="learning_lesson_list" role="list">
+        {% for tutorial in selected_app.tutorials %}
+        <li>
+            <a class="learning_lesson_link" href="{{ url_for('learning.detail', tutorial_id=tutorial.id) }}">
+                {{ tutorial.title }}
+            </a>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p>No tutorials are available for this app yet.</p>
+    {% endif %}
+</section>
+{% endblock %}
