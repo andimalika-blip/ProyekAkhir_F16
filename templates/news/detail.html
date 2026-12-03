@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}
+{{ article.title }} - Sahabat Lansia
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/news.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="news_page">
+
+    <div class="news_nav_row">
+        <a class="news_btn_back_full"
+           href="{{ url_for('news.index') }}">
+            &larr; Back to News &amp; Safety
+        </a>
+    </div>
+
+    <article class="news_detail_card">
+        <div class="news_badge_row">
+            <span class="news_badge {{ article.category_badge_class }}">
+                {{ article.category_label }}
+            </span>
+        </div>
+
+        <h1 class="news_detail_title">{{ article.title }}</h1>
+
+        <div class="news_meta_box">
+            <p class="news_meta_row">
+                <span class="news_meta_label">Official Source:</span>
+                {{ article.source_name }}
+            </p>
+            <p class="news_meta_row">
+                <span class="news_meta_label">Published:</span>
+                {{ article.formatted_date }}
+            </p>
+            {% if article.source_url %}
+            <p class="news_meta_row">
+                <a class="news_source_link"
+                   href="{{ article.source_url }}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    View Original Source &#8599;
+                </a>
+            </p>
+            {% endif %}
+        </div>
+
+        <div class="news_detail_body">
+            {% for para in article.body_paragraphs %}
+            <p class="news_detail_paragraph">{{ para }}</p>
+            {% endfor %}
+        </div>
+
+        {% if article.prevention_tips %}
+        <section class="news_prevention_box" aria-labelledby="news_prevention_heading">
+            <h2 class="news_prevention_title" id="news_prevention_heading">
+                &#128737;&#65039; How to Protect Yourself
+            </h2>
+            <ul class="news_prevention_list">
+                {% for tip in article.prevention_tips %}
+                <li class="news_prevention_item">{{ tip }}</li>
+                {% endfor %}
+            </ul>
+        </section>
+        {% endif %}
+    </article>
+
+    <div class="news_detail_bottom_nav">
+        <a class="news_btn_back_bottom"
+           href="{{ url_for('news.index') }}">
+            &larr; Back to News &amp; Safety
+        </a>
+    </div>
+
+</div>
+{% endblock %}
