@@ -1,0 +1,76 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+Sign Up - Sahabat Lansia
+{% endblock %}
+
+{% block content %}
+
+<section class="auth_card">
+
+    <h1>Create Your Account</h1>
+
+    <p>Sign up to start learning with Sahabat Lansia.</p>
+
+    <form method="POST" action="{{ url_for('auth.register') }}">
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <div class="form_group">
+            <label for="username">Username</label>
+
+            <input type="text"
+                   id="username"
+                   name="username"
+                   value="{{ username }}"
+                   minlength="3"
+                   maxlength="30"
+                   autocomplete="username"
+                   placeholder="Enter your username"
+                   required>
+        </div>
+
+        <div class="form_group">
+            <label for="password">Password</label>
+
+            <input type="password"
+                   id="password"
+                   name="password"
+                   minlength="8"
+                   maxlength="128"
+                   autocomplete="new-password"
+                   placeholder="At least 8 characters"
+                   required>
+        </div>
+
+        <div class="form_group">
+            <label for="confirm_password">
+                Confirm Password
+            </label>
+
+            <input type="password"
+                   id="confirm_password"
+                   name="confirm_password"
+                   maxlength="128"
+                   autocomplete="new-password"
+                   placeholder="Enter your password again"
+                   required>
+        </div>
+
+        <button type="submit" class="button auth_button">
+            Sign Up
+        </button>
+
+    </form>
+
+    <p class="auth_footer">
+        Already have an account?
+        <a href="{{ url_for('auth.login') }}">Log In</a>
+    </p>
+
+</section>
+
+{% endblock %}
