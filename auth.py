@@ -1,16 +1,22 @@
 
 import sqlite3
 
+
 from flask import (
     Blueprint,
     render_template,
     request,
     redirect,
     url_for,
-    flash
+    flash,
+    session
 )
 
-from werkzeug.security import generate_password_hash
+
+from werkzeug.security import (
+    generate_password_hash,
+    check_password_hash
+)
 
 from database import get_db
 
@@ -20,6 +26,9 @@ auth_bp = Blueprint("auth", __name__)
 
 @auth_bp.route("/register", methods=["GET", "POST"])
 def register():
+    if session.get("user_id") is not None:
+        return redirect(url_for("dashboard"))
+
     username = ""
 
     if request.method == "POST":
@@ -100,6 +109,72 @@ def register():
     )
 
 
-@auth_bp.route("/login")
+@auth_bp.route("/login", methods=["GET", "POST"])
 def login():
-    return render_template("login.html")
+    if session.get("user_id") is not None:
+        return redirect(url_for("dashboard"))
+
+    username = ""
+
+    if request.method == "POST":
+        username = request.form.get("username", "").strip()
+        password = request.form.get("password", "")
+
+        db = get_db()
+
+        user = db.execute(
+            """
+            SELECT id, username, password_hash, role
+            FROM users
+            WHERE username = ?
+            """,
+            (username,)
+        ).fetchone()
+
+        if (
+            not username
+            or not password
+            or len(username) > 30
+            or len(password) > 128
+            or user is None
+            or not check_password_hash(
+                user["password_hash"],
+                password
+            )
+        ):
+            flash(
+                "Invalid username or password.",
+                "error"
+            )
+
+        else:
+            session.clear()
+
+            session["user_id"] = user["id"]
+            session["username"] = user["username"]
+            session["role"] = user["role"]
+
+            flash(
+                "You have logged in successfully.",
+                "success"
+            )
+
+            return redirect(url_for("dashboard"))
+
+    return render_template(
+        "login.html",
+        username=username
+    )
+
+
+@auth_bp.route("/logout", methods=["POST"])
+def logout():
+    session.clear()
+
+    flash(
+        "You have logged out successfully.",
+        "success"
+    )
+
+    return redirect(url_for("auth.login"))
+

@@ -8,7 +8,17 @@ Home - Sahabat Lansia
 {% block content %}
 
 <section class="hero">
+    
+{% if session.get("user_id") %}
+
+    <h1>Welcome, {{ session.get("username") }}!</h1>
+
+{% else %}
+
     <h1>Welcome to Sahabat Lansia</h1>
+
+{% endif %}
+
 
     <p>Learn, connect, and stay safe online.</p>
 </section>
