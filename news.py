@@ -1,5 +1,4 @@
 from datetime import datetime
-from functools import wraps
 import os
 import re
 import sqlite3
@@ -17,15 +16,7 @@ from flask import (
     url_for,
 )
 
-try:
-    from auth import login_required
-except ImportError:
-    def login_required(view_func):
-        """Temporary pass-through until Anggota 1 adds login_required in auth.py."""
-        @wraps(view_func)
-        def wrapped_view(*args, **kwargs):
-            return view_func(*args, **kwargs)
-        return wrapped_view
+from auth import login_required
 
 
 news_bp = Blueprint(
