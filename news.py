@@ -141,7 +141,7 @@ sample_articles = [
     },
 ]
 
-has_seeded_on_startup = False
+
 
 
 def get_fallback_db_path():
@@ -200,42 +200,55 @@ def init_articles_table():
             conn.close()
 
 
-def seed_sample_articles():
-    """Insert 3 verified starter articles only when the articles table is empty."""
-    conn, should_close = get_db_connection()
-    try:
-        row = conn.execute("SELECT COUNT(*) AS article_count FROM articles").fetchone()
-        article_count = row["article_count"] if row else 0
 
-        if article_count == 0:
-            for article in sample_articles:
-                conn.execute(
-                    """
-                    INSERT INTO articles (
-                        title,
-                        category,
-                        summary,
-                        content,
-                        source_name,
-                        source_url,
-                        published_at
-                    )
-                    VALUES (?, ?, ?, ?, ?, ?, ?)
-                    """,
-                    (
-                        article["title"],
-                        article["category"],
-                        article["summary"],
-                        article["content"],
-                        article["source_name"],
-                        article["source_url"],
-                        article["published_at"],
-                    ),
+def seed_sample_articles():
+    """Insert missing starter articles without creating duplicates."""
+    conn, should_close = get_db_connection()
+
+    try:
+        conn.execute("BEGIN IMMEDIATE")
+
+        for article in sample_articles:
+            conn.execute(
+                """
+                INSERT INTO articles (
+                    title,
+                    category,
+                    summary,
+                    content,
+                    source_name,
+                    source_url,
+                    published_at
                 )
-            conn.commit()
+                SELECT ?, ?, ?, ?, ?, ?, ?
+                WHERE NOT EXISTS (
+                    SELECT 1
+                    FROM articles
+                    WHERE title = ?
+                )
+                """,
+                (
+                    article["title"],
+                    article["category"],
+                    article["summary"],
+                    article["content"],
+                    article["source_name"],
+                    article["source_url"],
+                    article["published_at"],
+                    article["title"],
+                ),
+            )
+
+        conn.commit()
+
+    except Exception:
+        conn.rollback()
+        raise
+
     finally:
         if should_close:
             conn.close()
+
 
 
 def format_published_date(date_text):
@@ -327,14 +340,13 @@ def collect_notice_messages():
     return messages
 
 
+
 @news_bp.before_request
 def prepare_articles_storage():
-    """Ensure the articles table exists and seed starter rows once if empty."""
-    global has_seeded_on_startup
+    """Initialize article storage and insert missing articles."""
     init_articles_table()
-    if not has_seeded_on_startup:
-        seed_sample_articles()
-        has_seeded_on_startup = True
+    seed_sample_articles()
+
 
 
 @news_bp.route("/")
