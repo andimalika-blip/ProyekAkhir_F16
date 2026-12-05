@@ -9,7 +9,6 @@ from flask import (
     current_app,
     flash,
     g,
-    get_flashed_messages,
     has_app_context,
     redirect,
     render_template,
@@ -316,15 +315,14 @@ def build_article_view(row):
 
 
 def collect_notice_messages():
-    """Read Flask flash messages safely without failing before SECRET_KEY is set."""
-    messages = []
-    if has_app_context() and current_app.secret_key:
-        messages.extend(get_flashed_messages(with_categories=True))
+    """Return the fallback notice used only when no SECRET_KEY is configured.
 
-    if not messages and request.args.get("notice") == "not_found":
-        messages.append(("warning", "Article not found."))
-
-    return messages
+    Regular flash messages are already rendered by base.html, so they are not
+    collected here (that would display them twice).
+    """
+    if request.args.get("notice") == "not_found":
+        return [("error", "Article not found.")]
+    return []
 
 
 @news_bp.before_request
@@ -423,7 +421,7 @@ def detail(article_id):
 
     if row is None:
         if has_app_context() and current_app.secret_key:
-            flash("Article not found.", "warning")
+            flash("Article not found.", "error")
             return redirect(url_for("news.index"))
         return redirect(url_for("news.index", notice="not_found"))
 
