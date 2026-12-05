@@ -1,3 +1,64 @@
+/* Sahabat Lansia — shared design tokens.
+   Mobile: Figma iOS exploration. Desktop: original Figma desktop.
+   Component-specific rules are migrated in subsequent frontend commits. */
+:root {
+    --font_family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --color_primary: #0057CF;
+    --color_primary_hover: #0046A7;
+    --color_background: #F2F2F7;
+    --color_surface: #FFFFFF;
+    --color_text: #17171E;
+    --color_muted: #494B59;
+    --color_border: #E0E0EA;
+    --color_separator: #E6E6ED;
+    --color_active_tab: #E7F0FF;
+    --color_safety: #0B6245;
+    --gradient_learning: linear-gradient(90deg, #1049A3, #2166D4);
+    --gradient_safety: linear-gradient(90deg, #E0F3E9, #EBF6F1);
+    --gradient_brand: linear-gradient(90deg, #0751C5, #347AE7);
+    --page_padding: 20px;
+    --content_gap: 21px;
+    --form_gap: 16px;
+    --field_height: 57px;
+    --button_height: 50px;
+    --touch_target: 44px;
+    --radius_field: 22px;
+    --radius_button: 17px;
+    --radius_card: 26px;
+    --radius_tab_bar: 34px;
+    --tab_height: 55px;
+    --heading_size: 40px;
+    --auth_heading_size: 38px;
+    --widget_heading_size: 25px;
+    --focus_color: #9A5A00;
+}
+
+/* Desktop login reference: 1080px frame. 900px is a provisional
+   responsive breakpoint, not a value specified by Figma. */
+@media (min-width: 900px) {
+    :root {
+        --font_family: Arimo, Arial, sans-serif;
+        --color_primary: #205E91;
+        --color_primary_hover: #17486F;
+        --color_background: #F4F7FB;
+        --color_text: #17354D;
+        --color_muted: #526579;
+        --color_border: #DBE4ED;
+        --color_separator: #DBE4ED;
+        --color_active_tab: #EDF5FC;
+        --gradient_brand: linear-gradient(90deg, #153B61, #205E91);
+        --page_padding: 48px;
+        --content_gap: 24px;
+        --form_gap: 19px;
+        --field_height: 54px;
+        --button_height: 48px;
+        --radius_field: 10px;
+        --radius_button: 10px;
+        --radius_card: 24px;
+        --auth_heading_size: 46px;
+    }
+}
+
 
 * {
     box-sizing: border-box;
@@ -5,15 +66,15 @@
 
 body {
     margin: 0;
-    font-family: Arial, sans-serif;
+    font-family: var(--font_family);
     font-size: 18px;
     line-height: 1.6;
-    color: #17354D;
-    background: #F4F7FB;
+    color: var(--color_text);
+    background: var(--color_background);
 }
 
 .navbar {
-    background: #205E91;
+    background: var(--color_primary);
     padding: 20px 5%;
     display: flex;
     justify-content: space-between;
@@ -41,7 +102,7 @@ nav {
 .container {
     max-width: 1100px;
     margin: auto;
-    padding: 32px 20px;
+    padding: 32px var(--page_padding);
     min-height: 75vh;
 }
 
@@ -63,35 +124,36 @@ h1 {
 .feature_card {
     background: white;
     padding: 28px;
-    border: 1px solid #DBE4ED;
+    border: 1px solid var(--color_border);
     border-radius: 16px;
 }
 
 .button {
     display: inline-block;
-    background: #205E91;
+    background: var(--color_primary);
     color: white;
     padding: 14px 24px;
-    border-radius: 8px;
+    border-radius: var(--radius_button);
+    min-height: var(--button_height);
     text-decoration: none;
     font-weight: bold;
 }
 
 .button:hover {
-    background: #17486F;
+    background: var(--color_primary_hover);
 }
 
 a:focus-visible,
 button:focus-visible,
 input:focus-visible {
-    outline: 3px solid #C47A00;
+    outline: 3px solid var(--focus_color);
     outline-offset: 4px;
 }
 
 footer {
     text-align: center;
     padding: 24px;
-    color: #526579;
+    color: var(--color_muted);
 }
 
 @media (max-width: 600px) {
@@ -117,7 +179,7 @@ footer {
     margin: 24px auto;
     padding: 28px;
     background: white;
-    border: 1px solid #DBE4ED;
+    border: 1px solid var(--color_border);
     border-radius: 16px;
 }
 
@@ -136,6 +198,7 @@ footer {
     padding: 14px;
     font-family: inherit;
     font-size: 18px;
+    min-height: var(--field_height);
     border: 1px solid #8296A8;
     border-radius: 8px;
 }
@@ -154,7 +217,7 @@ footer {
 }
 
 .auth_card a {
-    color: #205E91;
+    color: var(--color_primary);
     font-weight: bold;
 }
 
@@ -200,6 +263,7 @@ nav {
     color: white;
     border: none;
     padding: 10px 0;
+    min-height: var(--touch_target);
     font-family: inherit;
     font-size: 18px;
     cursor: pointer;
@@ -207,4 +271,11 @@ nav {
 
 .nav_button:hover {
     text-decoration: underline;
+}
+
+/* Preserve visible keyboard focus without requiring animation. */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+    }
 }
