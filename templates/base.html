@@ -1,99 +1,46 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>
-        {% block title %}Sahabat Lansia{% endblock %}
-    </title>
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/style.css') }}">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>{% block title %}Sahabat Lansia{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     {% block extra_css %}{% endblock %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/layout.css') }}">
 </head>
-
-<body>
-
-    <header class="navbar">
-        <a class="brand" href="{{ url_for('dashboard') }}">
-            Sahabat Lansia
-        </a>
-
-        
-<nav>
-
-    <a href="{{ url_for('dashboard') }}">Home</a>
-
-    <a href="{{ url_for('learning.index') }}">
-        App Tutorials
-    </a>
-
-    <a href="{{ url_for('news.index') }}">
-        News &amp; Safety
-    </a>
-
-    {% if session.get("user_id") %}
-
-        <form method="POST"
-              action="{{ url_for('auth.logout') }}"
-              class="logout_form">
-
-            <input type="hidden"
-                   name="csrf_token"
-                   value="{{ csrf_token() }}">
-
-            <button type="submit" class="nav_button">
-                Log Out
-            </button>
-
-        </form>
-
-    {% else %}
-
-        <a href="{{ url_for('auth.login') }}">Log In</a>
-
-        <a href="{{ url_for('auth.register') }}">Sign Up</a>
-
-    {% endif %}
-
-</nav>
-
+<body class="{% if session.get('user_id') %}signed_in{% else %}signed_out{% endif %}">
+    {% set signed_in = session.get('user_id') %}
+    {% set active_section = 'learning' if request.blueprint == 'learning' else 'news' if request.blueprint == 'news' else 'home' if request.endpoint == 'dashboard' else '' %}
+    {% macro navigation_link(endpoint, section, label) %}
+        <a class="site_nav_link{% if active_section == section %} site_nav_active{% endif %}"
+           href="{{ url_for(endpoint) }}"
+           {% if request.endpoint == endpoint %}aria-current="page"{% elif active_section == section %}aria-current="location"{% endif %}>{{ label }}</a>
+    {% endmacro %}
+    <a class="skip_link" href="#main_content">Skip to main content</a>
+    <header class="site_header">
+        <div class="site_header_inner">
+            <a class="site_brand" href="{{ url_for('dashboard') if signed_in else url_for('auth.login') }}">Sahabat Lansia</a>
+            {% if signed_in %}
+            <nav class="site_navigation" aria-label="Main navigation">
+                {{ navigation_link('dashboard', 'home', 'Home') }}
+                {{ navigation_link('learning.index', 'learning', 'App Tutorials') }}
+                {{ navigation_link('news.index', 'news', 'News & Safety') }}
+            </nav>
+            <form method="POST" action="{{ url_for('auth.logout') }}" class="logout_form">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="site_logout">Log Out</button>
+            </form>
+            {% endif %}
+        </div>
     </header>
-
-    
-<main class="container">
-
-    {% with messages = get_flashed_messages(with_categories=true) %}
-
-        {% if messages %}
-
+    <main class="container site_main" id="main_content" tabindex="-1">
+        {% with messages = get_flashed_messages(with_categories=true) %}
             {% for category, message in messages %}
-
-                <div class="alert alert_{{ category }}"
-                     role="alert">
-                    {{ message }}
-                </div>
-
+                <div class="alert alert_{{ category }}" role="alert">{{ message }}</div>
             {% endfor %}
-
-        {% endif %}
-
-    {% endwith %}
-
-    {% block content %}{% endblock %}
-
-</main>
-
-
-    <footer>
-        Sahabat Lansia &copy; 2026
-    </footer>
-
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
     {% block extra_js %}{% endblock %}
-
 </body>
 </html>
