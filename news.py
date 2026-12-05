@@ -24,6 +24,8 @@ news_bp = Blueprint(
     url_prefix="/news",
 )
 
+category_order = ("scam", "judol", "keamanan")
+
 category_meta = {
     "scam": {
         "label": "Scam Alerts",
@@ -481,6 +483,32 @@ def build_article_view(row):
     }
 
 
+def group_articles_by_category(articles, selected_category="all"):
+    """Group article view dictionaries in canonical Scam / Gambling / Safety order."""
+    keys = (
+        category_order
+        if selected_category == "all"
+        else (selected_category,)
+    )
+    sections_by_key = {}
+    ordered_sections = []
+
+    for key in keys:
+        if key not in category_meta:
+            continue
+        items = [item for item in articles if item["category"] == key]
+        section = {
+            "key": key,
+            "label": category_meta[key]["label"],
+            "articles": items,
+        }
+        sections_by_key[key] = section
+        if items:
+            ordered_sections.append(section)
+
+    return ordered_sections, sections_by_key
+
+
 def collect_notice_messages():
     """Return the fallback notice used only when no SECRET_KEY is configured.
 
@@ -567,11 +595,17 @@ def index():
             conn.close()
 
     news_list = [build_article_view(row) for row in rows]
+    news_sections, sections_by_key = group_articles_by_category(
+        news_list,
+        selected_category,
+    )
     flash_messages = collect_notice_messages()
 
     return render_template(
         "news/index.html",
         news_list=news_list,
+        news_sections=news_sections,
+        sections_by_key=sections_by_key,
         selected_category=selected_category,
         categories=filter_categories,
         flash_messages=flash_messages,
@@ -815,7 +849,12 @@ def admin():
             conn.close()
 
     articles = [build_article_view(row) for row in rows]
-    return render_template("news/admin.html", articles=articles)
+    article_sections, _ = group_articles_by_category(articles, "all")
+    return render_template(
+        "news/admin.html",
+        articles=articles,
+        article_sections=article_sections,
+    )
 
 
 # Both the contract routes (/admin/add, /admin/edit/<id>, /admin/delete/<id>)
