@@ -3,7 +3,7 @@
     "id": "whatsapp",
     "name": "WhatsApp",
     "description": "Send messages and photos, and make calls to people you know.",
-    "icon": "",
+    "icon": "images/tutorials/icon_whatsapp.svg",
     "tutorials": [
       {
         "id": "whatsapp_send_message_photo",
@@ -11,27 +11,33 @@
         "steps": [
           {
             "text": "Open WhatsApp and tap Chats.",
-            "image": ""
+            "image": "images/tutorials/whatsapp_send_message_photo/step_1.svg",
+            "heading": "Open WhatsApp Chats"
           },
           {
             "text": "Tap the name of the person you want to message. If you have no chat with them yet, tap New chat, the speech bubble with a plus sign. Then choose their name.",
-            "image": ""
+            "image": "images/tutorials/whatsapp_send_message_photo/step_2.svg",
+            "heading": "Choose a contact"
           },
           {
             "text": "Tap the message box at the bottom. Type your message, then tap Send, the paper plane button.",
-            "image": ""
+            "image": "images/tutorials/whatsapp_send_message_photo/step_3.svg",
+            "heading": "Type and send your message"
           },
           {
             "text": "To add a photo, tap the paper clip next to the message box. Tap Gallery.",
-            "image": ""
+            "image": "images/tutorials/whatsapp_send_message_photo/step_4.svg",
+            "heading": "Open Gallery from the paper clip"
           },
           {
             "text": "Choose a photo from your phone. Check the photo and the person's name before you send it.",
-            "image": ""
+            "image": "images/tutorials/whatsapp_send_message_photo/step_5.svg",
+            "heading": "Check the photo and name"
           },
           {
             "text": "Tap the Send button below the photo.",
-            "image": ""
+            "image": "images/tutorials/whatsapp_send_message_photo/step_6.svg",
+            "heading": "Tap Send below the photo"
           }
         ]
       },
@@ -41,23 +47,28 @@
         "steps": [
           {
             "text": "Open WhatsApp and tap Chats.",
-            "image": ""
+            "image": "images/tutorials/whatsapp_make_video_call/step_1.svg",
+            "heading": "Open WhatsApp Chats"
           },
           {
             "text": "Open the chat with the person you want to call.",
-            "image": ""
+            "image": "images/tutorials/whatsapp_make_video_call/step_2.svg",
+            "heading": "Open the person's chat"
           },
           {
             "text": "Tap the video camera button at the top of the chat.",
-            "image": ""
+            "image": "images/tutorials/whatsapp_make_video_call/step_3.svg",
+            "heading": "Tap the video camera button"
           },
           {
             "text": "If WhatsApp asks you to start the call, tap Call. Wait for the person to answer.",
-            "image": ""
+            "image": "images/tutorials/whatsapp_make_video_call/step_4.svg",
+            "heading": "Confirm and wait for an answer"
           },
           {
             "text": "When you are done, tap the red phone button to end the call.",
-            "image": ""
+            "image": "images/tutorials/whatsapp_make_video_call/step_5.svg",
+            "heading": "Tap the red phone button to end"
           }
         ]
       },
@@ -67,23 +78,28 @@
         "steps": [
           {
             "text": "Open WhatsApp and tap Chats. Open the chat from the number you want to block. Leave any links in the chat alone.",
-            "image": ""
+            "image": "images/tutorials/whatsapp_block_suspicious_number/step_1.svg",
+            "heading": "Open the suspicious chat safely"
           },
           {
             "text": "Tap the three dots at the top right of the chat.",
-            "image": ""
+            "image": "images/tutorials/whatsapp_block_suspicious_number/step_2.svg",
+            "heading": "Tap the three dots at the top right"
           },
           {
             "text": "Tap More, then tap Block.",
-            "image": ""
+            "image": "images/tutorials/whatsapp_block_suspicious_number/step_3.svg",
+            "heading": "Tap More, then tap Block"
           },
           {
             "text": "If you think the chat is a scam, check the box next to Report to WhatsApp if you see it.",
-            "image": ""
+            "image": "images/tutorials/whatsapp_block_suspicious_number/step_4.svg",
+            "heading": "Check Report to WhatsApp"
           },
           {
             "text": "Tap Block again to confirm. This stops calls and direct messages from that number on WhatsApp.",
-            "image": ""
+            "image": "images/tutorials/whatsapp_block_suspicious_number/step_5.svg",
+            "heading": "Tap Block again to confirm"
           }
         ]
       }
@@ -93,7 +109,7 @@
     "id": "youtube",
     "name": "YouTube",
     "description": "Find videos to watch and follow the channels you like.",
-    "icon": "",
+    "icon": "images/tutorials/icon_youtube.svg",
     "tutorials": [
       {
         "id": "youtube_find_video",
@@ -101,23 +117,28 @@
         "steps": [
           {
             "text": "Open the YouTube app.",
-            "image": ""
+            "image": "images/tutorials/youtube_find_video/step_1.svg",
+            "heading": "Open the YouTube app"
           },
           {
             "text": "Tap the Search button, which looks like a magnifying glass.",
-            "image": ""
+            "image": "images/tutorials/youtube_find_video/step_2.svg",
+            "heading": "Tap the Search button"
           },
           {
             "text": "Type what you want to watch, such as how to grow orchids.",
-            "image": ""
+            "image": "images/tutorials/youtube_find_video/step_3.svg",
+            "heading": "Type what you want to watch"
           },
           {
             "text": "Tap the search button on your keyboard to see the results.",
-            "image": ""
+            "image": "images/tutorials/youtube_find_video/step_4.svg",
+            "heading": "Tap Search on your keyboard"
           },
           {
             "text": "Tap a video's picture or title to play it.",
-            "image": ""
+            "image": "images/tutorials/youtube_find_video/step_5.svg",
+            "heading": "Tap a video to play it"
           }
         ]
       },
@@ -127,23 +148,28 @@
         "steps": [
           {
             "text": "Open a video in the YouTube app.",
-            "image": ""
+            "image": "images/tutorials/youtube_adjust_video_display/step_1.svg",
+            "heading": "Open a video in YouTube"
           },
           {
             "text": "Tap once on the video to show its buttons.",
-            "image": ""
+            "image": "images/tutorials/youtube_adjust_video_display/step_2.svg",
+            "heading": "Tap the video to show its buttons"
           },
           {
             "text": "Tap Full screen, the button with four corners at the bottom of the video. Turn your phone sideways if needed.",
-            "image": ""
+            "image": "images/tutorials/youtube_adjust_video_display/step_3.svg",
+            "heading": "Tap Full screen"
           },
           {
             "text": "To read the words on the screen, tap the video again and tap CC if you see it.",
-            "image": ""
+            "image": "images/tutorials/youtube_adjust_video_display/step_4.svg",
+            "heading": "Turn on captions (CC)"
           },
           {
             "text": "To go back to the smaller view, tap the video and then tap Exit full screen at the bottom.",
-            "image": ""
+            "image": "images/tutorials/youtube_adjust_video_display/step_5.svg",
+            "heading": "Tap Exit full screen"
           }
         ]
       },
@@ -153,19 +179,23 @@
         "steps": [
           {
             "text": "Open YouTube. If you are signed out, sign in with your Google Account.",
-            "image": ""
+            "image": "images/tutorials/youtube_subscribe_channel/step_1.svg",
+            "heading": "Open YouTube and sign in"
           },
           {
             "text": "Open a video from a channel you want to follow.",
-            "image": ""
+            "image": "images/tutorials/youtube_subscribe_channel/step_2.svg",
+            "heading": "Open a video from the channel"
           },
           {
             "text": "Below the video, tap Subscribe. This button is free to use.",
-            "image": ""
+            "image": "images/tutorials/youtube_subscribe_channel/step_3.svg",
+            "heading": "Tap Subscribe below the video"
           },
           {
             "text": "To find new videos from channels you follow, go to Subscriptions. You may see it called Subs.",
-            "image": ""
+            "image": "images/tutorials/youtube_subscribe_channel/step_4.svg",
+            "heading": "Open Subscriptions"
           }
         ]
       }
@@ -175,7 +205,7 @@
     "id": "google_maps",
     "name": "Google Maps",
     "description": "Find places, plan a trip, and share your location with a family member you trust.",
-    "icon": "",
+    "icon": "images/tutorials/icon_google_maps.svg",
     "tutorials": [
       {
         "id": "google_maps_find_a_place",
@@ -183,19 +213,23 @@
         "steps": [
           {
             "text": "Open Google Maps on your Android phone.",
-            "image": ""
+            "image": "images/tutorials/google_maps_find_a_place/step_1.svg",
+            "heading": "Open Google Maps"
           },
           {
             "text": "Tap the search box at the top of the screen.",
-            "image": ""
+            "image": "images/tutorials/google_maps_find_a_place/step_2.svg",
+            "heading": "Tap the search box at the top"
           },
           {
             "text": "Type a place name or an address. Add the city if several places have the same name.",
-            "image": ""
+            "image": "images/tutorials/google_maps_find_a_place/step_3.svg",
+            "heading": "Type a place name or address"
           },
           {
             "text": "Tap the matching result. Check the address below the place name to make sure it is the place you want.",
-            "image": ""
+            "image": "images/tutorials/google_maps_find_a_place/step_4.svg",
+            "heading": "Tap the matching result"
           }
         ]
       },
@@ -205,23 +239,28 @@
         "steps": [
           {
             "text": "Open Google Maps and find the place you want to visit.",
-            "image": ""
+            "image": "images/tutorials/google_maps_get_directions/step_1.svg",
+            "heading": "Find the place you want to visit"
           },
           {
             "text": "Tap Directions on the place's card.",
-            "image": ""
+            "image": "images/tutorials/google_maps_get_directions/step_2.svg",
+            "heading": "Tap Directions on the place card"
           },
           {
             "text": "Check the starting point. To start somewhere else, tap Your location and enter a different address.",
-            "image": ""
+            "image": "images/tutorials/google_maps_get_directions/step_3.svg",
+            "heading": "Check your starting point"
           },
           {
             "text": "Pick how you want to travel, such as walking, driving, or public transport.",
-            "image": ""
+            "image": "images/tutorials/google_maps_get_directions/step_4.svg",
+            "heading": "Pick how you want to travel"
           },
           {
             "text": "Check the travel time and the route on the map. If Start is available, tap it for step-by-step directions when you are ready.",
-            "image": ""
+            "image": "images/tutorials/google_maps_get_directions/step_5.svg",
+            "heading": "Review the route and tap Start"
           }
         ]
       },
@@ -231,23 +270,28 @@
         "steps": [
           {
             "text": "Save a trusted family member's Gmail address in your Google Contacts. Open Google Maps and make sure you are signed in.",
-            "image": ""
+            "image": "images/tutorials/google_maps_share_location/step_1.svg",
+            "heading": "Sign in and save your contact"
           },
           {
             "text": "Tap your profile picture or the letter in the top corner. Select Location sharing, then New share.",
-            "image": ""
+            "image": "images/tutorials/google_maps_share_location/step_2.svg",
+            "heading": "Open Location sharing"
           },
           {
             "text": "Choose a short time limit, such as one hour.",
-            "image": ""
+            "image": "images/tutorials/google_maps_share_location/step_3.svg",
+            "heading": "Choose a short time limit"
           },
           {
             "text": "Tap your family member's profile. Confirm the name before tapping Share. Share with that person directly and keep location links private.",
-            "image": ""
+            "image": "images/tutorials/google_maps_share_location/step_4.svg",
+            "heading": "Select your family member and Share"
           },
           {
             "text": "To stop early, return to Location sharing. Tap your family member's profile, then tap Stop.",
-            "image": ""
+            "image": "images/tutorials/google_maps_share_location/step_5.svg",
+            "heading": "Tap Stop when you want to end early"
           }
         ]
       }
@@ -257,7 +301,7 @@
     "id": "google_chrome",
     "name": "Google Chrome",
     "description": "Look up information, open a website, and learn what to do when Chrome shows a warning.",
-    "icon": "",
+    "icon": "images/tutorials/icon_google_chrome.svg",
     "tutorials": [
       {
         "id": "google_chrome_search_for_information",
@@ -265,23 +309,28 @@
         "steps": [
           {
             "text": "Open Chrome on your Android phone.",
-            "image": ""
+            "image": "images/tutorials/google_chrome_search_for_information/step_1.svg",
+            "heading": "Open Chrome on your phone"
           },
           {
             "text": "Tap the address bar. This is the box where you type.",
-            "image": ""
+            "image": "images/tutorials/google_chrome_search_for_information/step_2.svg",
+            "heading": "Tap the address bar"
           },
           {
             "text": "Type a few words about what you need, such as weather in Jakarta.",
-            "image": ""
+            "image": "images/tutorials/google_chrome_search_for_information/step_3.svg",
+            "heading": "Type what you want to find"
           },
           {
             "text": "Tap Go or the arrow on your keyboard to see the results.",
-            "image": ""
+            "image": "images/tutorials/google_chrome_search_for_information/step_4.svg",
+            "heading": "Tap Go on your keyboard"
           },
           {
             "text": "Read the titles and website names. Tap a result from a source you recognize.",
-            "image": ""
+            "image": "images/tutorials/google_chrome_search_for_information/step_5.svg",
+            "heading": "Tap a result you recognize"
           }
         ]
       },
@@ -291,19 +340,23 @@
         "steps": [
           {
             "text": "Open Chrome and tap the address bar.",
-            "image": ""
+            "image": "images/tutorials/google_chrome_open_a_website/step_1.svg",
+            "heading": "Open Chrome and tap the address bar"
           },
           {
             "text": "Type a web address you know and trust. For practice, type https://example.com.",
-            "image": ""
+            "image": "images/tutorials/google_chrome_open_a_website/step_2.svg",
+            "heading": "Type a web address you trust"
           },
           {
             "text": "Check the spelling. Then tap Go or the arrow on your keyboard.",
-            "image": ""
+            "image": "images/tutorials/google_chrome_open_a_website/step_3.svg",
+            "heading": "Check the spelling and tap Go"
           },
           {
             "text": "Wait for the page to open. Check that the site name in the address bar matches the one you intended to visit.",
-            "image": ""
+            "image": "images/tutorials/google_chrome_open_a_website/step_4.svg",
+            "heading": "Check the site name in the bar"
           }
         ]
       },
@@ -313,19 +366,23 @@
         "steps": [
           {
             "text": "Look for a red warning screen or a message like \"Your connection is not private\" or \"Not secure\".",
-            "image": ""
+            "image": "images/tutorials/google_chrome_recognize_security_warnings/step_1.svg",
+            "heading": "Spot the red security warning"
           },
           {
             "text": "Use your phone's Back button or gesture to leave the page. If it stays open, close the tab.",
-            "image": ""
+            "image": "images/tutorials/google_chrome_recognize_security_warnings/step_2.svg",
+            "heading": "Use Back or close the tab"
           },
           {
             "text": "Keep your password, card details, and one-time codes private. Leave any file the site offers unopened.",
-            "image": ""
+            "image": "images/tutorials/google_chrome_recognize_security_warnings/step_3.svg",
+            "heading": "Keep passwords and codes private"
           },
           {
             "text": "If you still need the service, open its official app or type a web address you already trust. Ask someone you trust for help if you are unsure.",
-            "image": ""
+            "image": "images/tutorials/google_chrome_recognize_security_warnings/step_4.svg",
+            "heading": "Use the official app or ask family"
           }
         ]
       }

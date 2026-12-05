@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 360" width="680" height="360" role="img">
+  <defs>
+    <clipPath id="screen_clip">
+      <rect x="150" y="12" width="380" height="336" rx="22"/>
+    </clipPath>
+    <filter id="card_shadow" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#0F172A" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  <rect width="680" height="360" rx="14" fill="#EEF2F8"/>
+  <rect x="145" y="7" width="390" height="346" rx="26" fill="#1E293B" filter="url(#card_shadow)"/>
+  <g clip-path="url(#screen_clip)">
+    <rect x="150" y="12" width="380" height="336" fill="#FFFFFF"/>
+    <!-- Android Status Bar -->
+    <rect x="150" y="12" width="380" height="26" fill="#0F172A" fill-opacity="0.06"/>
+    <text x="168" y="29" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#334155">9:41</text>
+    <circle cx="340" cy="25" r="4.5" fill="#1E293B"/>
+    <text x="478" y="29" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#334155">5G 98%</text>
+    <g transform="translate(150, 38)">
+      
+      
+      <rect x="0" y="0" width="380" height="54" fill="#FFFFFF"/>
+      <rect x="12" y="9" width="296" height="36" rx="18" fill="#F1F5F9"/>
+      <circle cx="30" cy="27" r="6" fill="#16A34A"/>
+      <text x="44" y="32" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#0F172A">Search or type web address</text>
+      <rect x="320" y="17" width="20" height="20" rx="4" stroke="#334155" stroke-width="1.8" fill="none"/>
+      <text x="330" y="31" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#334155">1</text>
+      <circle cx="358" cy="20" r="2" fill="#334155"/>
+      <circle cx="358" cy="27" r="2" fill="#334155"/>
+      <circle cx="358" cy="34" r="2" fill="#334155"/>
+      <line x1="0" y1="54" x2="380" y2="54" stroke="#E2E8F0"/>
+      
+      <rect x="8" y="6" width="304" height="42" rx="20" fill="#E11D48" fill-opacity="0.08" stroke="#E11D48" stroke-width="3"/>
+      <circle cx="308" cy="10" r="6" fill="#E11D48"/>
+      <text x="190" y="156" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="15" fill="#475569">Tap the top address bar in Chrome</text>
+    </g>
+  </g>
+  
+  <g transform="translate(18, 178)">
+    <rect x="0" y="0" width="118" height="44" rx="10" fill="#0057CF"/>
+    <text x="59" y="27" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Tap Bar</text>
+  </g>
+</svg>
