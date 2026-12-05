@@ -51,87 +51,178 @@ allowed_category_values = {item["value"] for item in filter_categories}
 
 # Verified starter articles from official Indonesian agencies (OJK, Komdigi, BSSN).
 # Ordered oldest to newest so ORDER BY id DESC displays the latest advisory first.
+
 sample_articles = [
+    {
+        "title": "Beware of Fake Invitations and Malicious APK Files",
+        "category": "scam",
+        "summary": (
+            "Fake wedding invitations and delivery messages "
+            "may contain dangerous Android application files."
+        ),
+        "content": (
+            "Bank Indonesia warns that scammers may send "
+            "dangerous APK files disguised as wedding invitations "
+            "or package delivery notifications.\n\n"
+            "An APK is a file used to install an Android application. "
+            "Installing an unknown APK may put your personal "
+            "information and financial accounts at risk.\n\n"
+            "Prevention Tips:\n"
+            "- Do not install APK files received through messages.\n"
+            "- Download applications from the official Google Play Store.\n"
+            "- Confirm unexpected invitations with the sender directly.\n"
+            "- Contact your bank if you suspect your account is at risk.\n"
+            "- Ask a trusted family member if you are unsure."
+        ),
+        "source_name": "Bank Indonesia",
+        "source_url": (
+            "https://www.bi.go.id/id/publikasi/ruang-media/"
+            "cerita-bi/pages/modus-penipuan-online-apk.aspx"
+        ),
+        "published_at": "2023-02-01",
+    },
+    {
+        "title": "Do Not Fall for Fake Prize Scams",
+        "category": "scam",
+        "summary": (
+            "Be careful when someone promises a prize "
+            "but asks you to pay money first."
+        ),
+        "content": (
+            "OJK warns the public about scammers who pretend "
+            "to offer prizes on behalf of the financial authority.\n\n"
+            "OJK does not ask people to send money to receive "
+            "a giveaway prize. An unexpected prize message "
+            "asking for payment should be treated with caution.\n\n"
+            "Prevention Tips:\n"
+            "- Do not transfer money to claim an unexpected prize.\n"
+            "- Do not share your banking information.\n"
+            "- Check the announcement through official channels.\n"
+            "- Ignore messages that pressure you to act quickly.\n"
+            "- Ask someone you trust before making a payment."
+        ),
+        "source_name": "OJK",
+        "source_url": (
+            "https://ojk.go.id/id/berita-dan-kegiatan/info-terkini/Pages/"
+            "Wajib-Tahu-OJK-Tidak-Pernah-Meminta-Dana-untuk-Pencairan-Hadiah.aspx"
+        ),
+        "published_at": "2024-03-26",
+    },
+    {
+        "title": "The Risks of Online Gambling for Your Family",
+        "category": "judol",
+        "summary": (
+            "Online gambling can cause financial losses, "
+            "debt, and serious family problems."
+        ),
+        "content": (
+            "Indonesia's Ministry of Communication and Informatics "
+            "warns that online gambling is not a reliable way "
+            "to earn money.\n\n"
+            "People who gamble may lose their savings, develop "
+            "debt, and experience difficulties in their family life. "
+            "Trying to recover lost money by gambling again "
+            "can make the situation worse.\n\n"
+            "Prevention Tips:\n"
+            "- Do not use household savings for gambling.\n"
+            "- Avoid websites and groups that encourage gambling.\n"
+            "- Spend your time on healthy and productive activities.\n"
+            "- Talk to a trusted family member if you need support.\n"
+            "- Seek professional help if you find it difficult to stop."
+        ),
+        "source_name": "Kominfo",
+        "source_url": (
+            "https://www.komdigi.go.id/berita/pengumuman/detail/"
+            "hindari-jerat-judi-online-menteri-budi-arie-sarankan-empat-langkah"
+        ),
+        "published_at": "2024-10-04",
+    },
+    {
+        "title": "Beware of Fake Bank Messages",
+        "category": "scam",
+        "summary": (
+            "Scammers may pretend to be your bank "
+            "and send messages containing dangerous links."
+        ),
+        "content": (
+            "OJK warns that fake SMS messages may appear "
+            "to come from a legitimate bank.\n\n"
+            "These messages may mention suspicious transactions, "
+            "special offers, or prize announcements. They may "
+            "include links designed to steal personal information "
+            "or gain access to your money.\n\n"
+            "Prevention Tips:\n"
+            "- Do not open suspicious links in text messages.\n"
+            "- Open your official banking application directly.\n"
+            "- Never share your banking PIN or OTP code.\n"
+            "- Contact your bank using its official phone number.\n"
+            "- Report unexpected transactions to your bank immediately."
+        ),
+        "source_name": "OJK",
+        "source_url": (
+            "https://ojk.go.id/id/berita-dan-kegiatan/info-terkini/Pages/"
+            "Waspada-Penipuan-Mengatasnamakan-Bank-melalui-SMS.aspx"
+        ),
+        "published_at": "2025-03-05",
+    },
+    {
+        "title": "Recognize and Avoid Online Gambling Promotions",
+        "category": "judol",
+        "summary": (
+            "Online gambling promotions can appear "
+            "in social media comments and suspicious links."
+        ),
+        "content": (
+            "Komdigi has reported organized attempts to spread "
+            "online gambling advertisements through social "
+            "media comment sections.\n\n"
+            "Some promotional messages are posted automatically "
+            "by computer programs. Seeing the same advertisement "
+            "many times does not mean that it is safe or trustworthy.\n\n"
+            "Prevention Tips:\n"
+            "- Ignore comments promoting gambling websites.\n"
+            "- Do not open links promising quick winnings.\n"
+            "- Do not share gambling advertisements with friends.\n"
+            "- Block accounts that repeatedly send gambling promotions.\n"
+            "- Use the platform's reporting feature for suspicious content."
+        ),
+        "source_name": "Komdigi",
+        "source_url": (
+            "https://portal.komdigi.go.id/kanal-publik/"
+            "berita-kini/10352"
+        ),
+        "published_at": "2026-06-29",
+    },
     {
         "title": "Protect Your PIN, OTP Codes, and Passwords from Phishing",
         "category": "keamanan",
         "summary": (
-            "BSSN reminds everyone never to share OTP codes, PINs, or passwords "
-            "with anyone, even callers claiming to represent an official office."
+            "Keep your PIN, passwords, and verification "
+            "codes private to protect your financial accounts."
         ),
         "content": (
-            "Phishing is a common online trick where scammers pretend to be a trusted "
-            "bank, government agency, or service provider to steal personal details.\n\n"
-            "BSSN warns that scammers often send urgent messages claiming your account "
-            "has a problem or needs verification through a link.\n\n"
+            "OJK and Satgas PASTI remind the public to protect "
+            "personal information and financial account details.\n\n"
+            "Scammers may contact you unexpectedly and ask "
+            "for sensitive information or access to your device. "
+            "An OTP is a temporary verification code that "
+            "helps protect your account.\n\n"
             "Prevention Tips:\n"
-            "- Never share your PIN, password, or One-Time Password (OTP) code with anyone.\n"
-            "- Turn on Two-Factor Authentication (2FA) on your important accounts.\n"
-            "- Use a strong, separate password for each app or banking service.\n"
-            "- Avoid clicking unknown links or opening unexpected files from strangers.\n"
-            "- Check your account login devices regularly and sign out of unknown sessions."
-        ),
-        "source_name": "BSSN",
-        "source_url": "https://www.bssn.go.id",
-        "published_at": "2024-06-29",
-    },
-    {
-        "title": "Beware of Fake Websites Impersonating OJK Anti-Scam Services",
-        "category": "scam",
-        "summary": (
-            "OJK warns the public about fake sites and suspicious links pretending "
-            "to represent the Indonesia Anti-Scam Centre to steal personal data."
-        ),
-        "content": (
-            "Through Satgas PASTI (Press Release SP 3/STPASTI/III/2025), OJK reminds "
-            "the public to be careful of fake websites, messages, or suspicious files "
-            "claiming to represent the Indonesia Anti-Scam Centre (IASC).\n\n"
-            "The only official website for reporting financial scams to IASC is "
-            "iasc.ojk.go.id. Scammers may copy official names to ask for personal "
-            "information, banking details, or money transfers.\n\n"
-            "Prevention Tips:\n"
-            "- Always check the website address before typing any personal details.\n"
-            "- Do not click unfamiliar links or install unknown APK files sent via chat.\n"
-            "- Never send money or share banking PINs and OTP codes to verify a report.\n"
-            "- Verify suspicious messages using official OJK channels: Kontak OJK 157 "
-            "or official OJK WhatsApp at 081 157 157 157."
+            "- Never tell another person your PIN or OTP code.\n"
+            "- Keep your passwords private.\n"
+            "- Do not give strangers remote access to your phone.\n"
+            "- Verify requests through official service channels.\n"
+            "- Contact your bank if you suspect your account is compromised."
         ),
         "source_name": "OJK",
         "source_url": (
-            "https://ojk.go.id/waspada-investasi/id/kanalisasi/pengumuman/Pages/"
-            "Waspada-Penipuan-Website-Mengatasnamakan-Indonesia-Anti-Scam-Centre-(IASC).aspx"
+            "https://ojk.go.id/id/berita-dan-kegiatan/info-terkini/Pages/"
+            "Satgas-PASTI-Terima-25-Ribu-Pengaduan-Aktivitas-Keuangan-Ilegal-"
+            "dan-IASC-Berhasil-Blokir-Dana-Terkait-Scam-Rp-724-Miliar.aspx"
         ),
-        "published_at": "2025-03-28",
-    },
-    {
-        "title": "Komdigi Acts Against 2.1 Million Online Gambling Contents",
-        "category": "judol",
-        "summary": (
-            "Komdigi has taken down over 2.1 million online gambling items and "
-            "urges families to avoid disguised gambling links and promotions."
-        ),
-        "content": (
-            "In Press Release No. 173/HM-KKD/09/2025, the Ministry of Communication "
-            "and Digital (Komdigi) reported that more than 2.1 million online gambling "
-            "contents have been blocked, supported by the SAMAN content moderation system.\n\n"
-            "Online gambling can quickly harm household savings and family well-being. "
-            "Promoters often hide gambling links inside social media comments, short "
-            "videos, or messages promising easy cash prizes.\n\n"
-            "Prevention Tips:\n"
-            "- Ignore messages, comments, or ads promising quick winnings or free bonuses.\n"
-            "- Do not tap shortened or unfamiliar links shared in chat groups.\n"
-            "- Never transfer money or register bank details on gambling websites.\n"
-            "- Report suspicious gambling links through the official portal at aduankonten.id."
-        ),
-        "source_name": "Komdigi",
-        "source_url": (
-            "https://www.komdigi.go.id/berita/siaran-pers/"
-            "saman-siap-operasi-penuh-oktober-21-juta-konten-judol-sudah-ditindak"
-        ),
-        "published_at": "2025-09-17",
+        "published_at": "2026-09-01",
     },
 ]
-
 
 
 
@@ -192,43 +283,91 @@ def init_articles_table():
 
 
 
+
 def seed_sample_articles():
-    """Insert missing starter articles without creating duplicates."""
+    """Synchronize curated articles without deleting user data."""
+
     conn, should_close = get_db_connection()
+
+    legacy_titles = {
+        "Beware of Fake Websites Impersonating OJK Anti-Scam Services":
+            "The Risks of Online Gambling for Your Family",
+
+        "Komdigi Acts Against 2.1 Million Online Gambling Contents":
+            "Recognize and Avoid Online Gambling Promotions",
+    }
 
     try:
         conn.execute("BEGIN IMMEDIATE")
 
-        for article in sample_articles:
+        # Migrate the two revised starter articles.
+        for old_title, new_title in legacy_titles.items():
             conn.execute(
                 """
-                INSERT INTO articles (
-                    title,
-                    category,
-                    summary,
-                    content,
-                    source_name,
-                    source_url,
-                    published_at
-                )
-                SELECT ?, ?, ?, ?, ?, ?, ?
-                WHERE NOT EXISTS (
+                UPDATE articles
+                SET title = ?
+                WHERE title = ?
+                AND NOT EXISTS (
                     SELECT 1
                     FROM articles
                     WHERE title = ?
                 )
                 """,
-                (
-                    article["title"],
-                    article["category"],
-                    article["summary"],
-                    article["content"],
-                    article["source_name"],
-                    article["source_url"],
-                    article["published_at"],
-                    article["title"],
-                ),
+                (new_title, old_title, new_title),
             )
+
+        # Update existing articles or insert missing articles.
+        for article in sample_articles:
+
+            existing_article = conn.execute(
+                """
+                SELECT id
+                FROM articles
+                WHERE title = ?
+                """,
+                (article["title"],),
+            ).fetchone()
+
+            article_values = (
+                article["category"],
+                article["summary"],
+                article["content"],
+                article["source_name"],
+                article["source_url"],
+                article["published_at"],
+            )
+
+            if existing_article is None:
+                conn.execute(
+                    """
+                    INSERT INTO articles (
+                        category,
+                        summary,
+                        content,
+                        source_name,
+                        source_url,
+                        published_at,
+                        title
+                    )
+                    VALUES (?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    article_values + (article["title"],),
+                )
+
+            else:
+                conn.execute(
+                    """
+                    UPDATE articles
+                    SET category = ?,
+                        summary = ?,
+                        content = ?,
+                        source_name = ?,
+                        source_url = ?,
+                        published_at = ?
+                    WHERE id = ?
+                    """,
+                    article_values + (existing_article["id"],),
+                )
 
         conn.commit()
 
@@ -239,6 +378,7 @@ def seed_sample_articles():
     finally:
         if should_close:
             conn.close()
+
 
 
 
