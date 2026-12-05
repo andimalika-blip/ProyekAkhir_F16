@@ -1,100 +1,64 @@
 {% extends "base.html" %}
 
-{% block title %}
-News &amp; Safety - Sahabat Lansia
-{% endblock %}
+{% block title %}News &amp; Safety - Sahabat Lansia{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet"
-      href="{{ url_for('static', filename='css/news.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/news.css') }}">
 {% endblock %}
 
 {% block content %}
-<div class="news_page">
-
-    <div class="news_nav_row">
-        <a class="news_btn_back"
-           href="{{ url_for('dashboard') }}">
-            &larr; Back to Home
+<section class="news" aria-labelledby="news_title">
+    <header class="news_header news_header_row">
+        <div>
+            <h1 id="news_title">News &amp; Safety</h1>
+            <p>Stay informed about scams, online gambling, and digital safety.</p>
+        </div>
+        {% if session.get("role") == "admin" %}
+        <a class="news_button news_button_inline" href="{{ url_for('news.admin') }}">
+            Manage News
         </a>
-    </div>
-
-    <header class="news_header">
-        <h1 class="news_title">News &amp; Safety</h1>
-        <p class="news_subtitle">
-            Read trusted alerts and simple tips to stay safe from online scams and digital risks.
-        </p>
+        {% endif %}
     </header>
 
-    {% if flash_messages %}
-    <div class="news_alert_stack" role="alert">
-        {% for message_category, message_text in flash_messages %}
-        <p class="news_alert_box">{{ message_text }}</p>
-        {% endfor %}
-    </div>
-    {% endif %}
+    {% for message_category, message_text in flash_messages %}
+    <div class="alert alert_error" role="alert">{{ message_text }}</div>
+    {% endfor %}
 
     <nav class="news_filter_bar" aria-label="Filter articles by category">
         {% for item in categories %}
-            {% set is_active = (item.value == selected_category) %}
-            <a class="news_filter_btn{% if is_active %} news_filter_active{% endif %}"
-               href="{{ url_for('news.index') if item.value == 'all' else url_for('news.index', category=item.value) }}"
-               {% if is_active %}aria-current="page"{% endif %}>
-                {% if is_active %}&#10003; {% endif %}{{ item.label }}
-            </a>
+        {% set is_active = (item.value == selected_category) %}
+        <a class="news_filter_tab{% if is_active %} news_filter_tab_active{% endif %}"
+           href="{{ url_for('news.index') if item.value == 'all' else url_for('news.index', category=item.value) }}"
+           {% if is_active %}aria-current="page"{% endif %}>
+            {{ item.label }}
+        </a>
         {% endfor %}
     </nav>
 
     {% if news_list %}
-    <section class="news_list" aria-label="Curated safety articles">
+    <ul class="news_grid" role="list">
         {% for article in news_list %}
-        <article class="news_card">
-            <div class="news_badge_row">
-                <span class="news_badge {{ article.category_badge_class }}">
-                    {{ article.category_label }}
-                </span>
-            </div>
-
+        <li class="news_card">
+            <span class="news_category">{{ article.category_label }}</span>
             <h2 class="news_card_title">{{ article.title }}</h2>
-
-            <p class="news_card_summary">{{ article.summary }}</p>
-
-            <div class="news_card_footer">
-                <p class="news_card_meta">
-                    Source: {{ article.source_name }} &bull; {{ article.formatted_date }}
-                </p>
-
-                <a class="news_btn_primary"
-                   href="{{ url_for('news.detail', article_id=article.id) }}">
-                    Read More &rarr;
-                </a>
-            </div>
-        </article>
+            <p class="news_source">Source: {{ article.source_name }}</p>
+            <a class="news_button"
+               href="{{ url_for('news.detail', article_id=article.id) }}"
+               aria-label="Read Article: {{ article.title }}">
+                Read Article
+            </a>
+        </li>
         {% endfor %}
-    </section>
+    </ul>
     {% elif selected_category != 'all' %}
-    <section class="news_empty_card" aria-live="polite">
-        <h2 class="news_empty_title">No Articles in This Category Yet</h2>
-        <p class="news_empty_text">
-            There are no safety articles for this category right now. Tap the button below to view all available articles.
-        </p>
-        <a class="news_btn_primary"
-           href="{{ url_for('news.index') }}">
-            Show All Articles
-        </a>
-    </section>
+    <div class="news_empty">
+        <p>There are no articles in this category yet.</p>
+        <a class="news_button" href="{{ url_for('news.index') }}">Show All Articles</a>
+    </div>
     {% else %}
-    <section class="news_empty_card" aria-live="polite">
-        <h2 class="news_empty_title">No Articles Available Yet</h2>
-        <p class="news_empty_text">
-            Curated safety news and alerts will appear here soon. Please check back later or return to Home.
-        </p>
-        <a class="news_btn_primary"
-           href="{{ url_for('dashboard') }}">
-            &larr; Back to Home
-        </a>
-    </section>
+    <div class="news_empty">
+        <p>No articles are available yet. Please check back later.</p>
+    </div>
     {% endif %}
-
-</div>
+</section>
 {% endblock %}

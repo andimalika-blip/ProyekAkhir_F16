@@ -8,7 +8,6 @@ from flask import (
     current_app,
     flash,
     g,
-    get_flashed_messages,
     has_app_context,
     redirect,
     render_template,
@@ -16,7 +15,7 @@ from flask import (
     url_for,
 )
 
-from auth import login_required
+from auth import admin_required, login_required
 
 
 news_bp = Blueprint(
@@ -48,6 +47,29 @@ filter_categories = [
 ]
 
 allowed_category_values = {item["value"] for item in filter_categories}
+
+# Categories an admin can assign to an article (everything except "all").
+article_category_choices = [
+    item for item in filter_categories if item["value"] != "all"
+]
+
+# Admin form fields: label, required flag, and maximum length.
+article_form_fields = {
+    "title": {"label": "Title", "required": True, "max_length": 200},
+    "category": {"label": "Category", "required": True, "max_length": 20},
+    "summary": {"label": "Summary", "required": True, "max_length": 300},
+    "content": {"label": "Article content", "required": True, "max_length": 20000},
+    "prevention_tips": {
+        "label": "How to Protect Yourself tips",
+        "required": False,
+        "max_length": 5000,
+    },
+    "source_name": {"label": "Source name", "required": True, "max_length": 100},
+    "source_url": {"label": "Source link", "required": True, "max_length": 500},
+    "published_at": {"label": "Publication date", "required": True, "max_length": 10},
+}
+
+prevention_marker_pattern = re.compile(r"(?im)^prevention tips:\s*$")
 
 # Verified starter articles from official Indonesian agencies (OJK, Komdigi, BSSN).
 # Ordered oldest to newest so ORDER BY id DESC displays the latest advisory first.
@@ -460,23 +482,42 @@ def build_article_view(row):
 
 
 def collect_notice_messages():
-    """Read Flask flash messages safely without failing before SECRET_KEY is set."""
-    messages = []
-    if has_app_context() and current_app.secret_key:
-        messages.extend(get_flashed_messages(with_categories=True))
+    """Return the fallback notice used only when no SECRET_KEY is configured.
 
-    if not messages and request.args.get("notice") == "not_found":
-        messages.append(("warning", "Article not found."))
+    Regular flash messages are already rendered by base.html, so they are not
+    collected here (that would display them twice).
+    """
+    if request.args.get("notice") == "not_found":
+        return [("error", "Article not found.")]
+    return []
 
-    return messages
 
+
+seeded_databases = set()
+
+
+def get_active_db_identity():
+    """Return (resolved_path, inode) for the active SQLite database file."""
+    if has_app_context() and current_app.config.get("DATABASE"):
+        db_path = os.path.abspath(current_app.config["DATABASE"])
+    else:
+        db_path = os.path.abspath(get_fallback_db_path())
+
+    try:
+        inode = os.stat(db_path).st_ino
+    except OSError:
+        inode = None
+    return (db_path, inode)
 
 
 @news_bp.before_request
 def prepare_articles_storage():
-    """Initialize article storage and insert missing articles."""
+    """Initialize article storage and synchronize starter articles once per DB."""
     init_articles_table()
-    seed_sample_articles()
+    db_identity = get_active_db_identity()
+    if db_identity not in seeded_databases:
+        seed_sample_articles()
+        seeded_databases.add(db_identity)
 
 
 
@@ -566,9 +607,288 @@ def detail(article_id):
 
     if row is None:
         if has_app_context() and current_app.secret_key:
-            flash("Article not found.", "warning")
+            flash("Article not found.", "error")
             return redirect(url_for("news.index"))
         return redirect(url_for("news.index", notice="not_found"))
 
     article = build_article_view(row)
     return render_template("news/detail.html", article=article)
+
+
+# ---------------------------------------------------------------------------
+# Admin: manage articles (A3-05 access restriction, A3-06 add / edit / delete)
+# Every admin route uses admin_required from auth.py: guests are sent to the
+# login page and logged-in non-admin users receive 403 Access Denied.
+# ---------------------------------------------------------------------------
+
+
+def empty_article_form():
+    """Return blank values for every admin form field."""
+    return {field_name: "" for field_name in article_form_fields}
+
+
+def article_row_to_form(row):
+    """Convert a stored article into editable form values."""
+    body_paragraphs, prevention_tips = split_article_content(row["content"])
+    return {
+        "title": row["title"],
+        "category": row["category"],
+        "summary": row["summary"],
+        "content": "\n\n".join(body_paragraphs),
+        "prevention_tips": "\n".join(prevention_tips),
+        "source_name": row["source_name"],
+        "source_url": row["source_url"],
+        "published_at": row["published_at"],
+    }
+
+
+def read_article_form():
+    """Read and trim submitted admin form values."""
+    return {
+        field_name: request.form.get(field_name, "").replace("\r\n", "\n").strip()
+        for field_name in article_form_fields
+    }
+
+
+def validate_article_form(form):
+    """Return a dictionary of field errors; an empty dictionary means valid."""
+    errors = {}
+
+    for field_name, rules in article_form_fields.items():
+        value = form[field_name]
+        if rules["required"] and not value:
+            errors[field_name] = f"{rules['label']} is required."
+        elif len(value) > rules["max_length"]:
+            errors[field_name] = (
+                f"{rules['label']} must not exceed {rules['max_length']} characters."
+            )
+
+    if "category" not in errors and form["category"] not in category_meta:
+        errors["category"] = "Please choose a valid category."
+
+    if "source_url" not in errors and not get_safe_source_url(form["source_url"]):
+        errors["source_url"] = "Source link must start with https:// or http://."
+
+    if "published_at" not in errors:
+        try:
+            parsed_date = datetime.strptime(form["published_at"], "%Y-%m-%d")
+            form["published_at"] = parsed_date.strftime("%Y-%m-%d")
+        except ValueError:
+            errors["published_at"] = "Please enter a valid date."
+
+    return errors
+
+
+def build_stored_content(form):
+    """Combine article content and prevention tips into the single content column."""
+    body_paragraphs, embedded_tips = split_article_content(form["content"])
+    body_text = "\n\n".join(body_paragraphs)
+
+    tips = list(embedded_tips)
+    for line in form["prevention_tips"].splitlines():
+        cleaned = re.sub(r"^[-*]\s*", "", line.strip())
+        if cleaned and cleaned not in tips:
+            tips.append(cleaned)
+
+    if tips:
+        return body_text + "\n\nPrevention Tips:\n" + "\n".join(
+            f"- {tip}" for tip in tips
+        )
+    return body_text
+
+
+def fetch_article_row(article_id):
+    """Return one full article row by id, or None."""
+    conn, should_close = get_db_connection()
+    try:
+        return conn.execute(
+            """
+            SELECT
+                id,
+                title,
+                category,
+                summary,
+                content,
+                source_name,
+                source_url,
+                published_at
+            FROM articles
+            WHERE id = ?
+            """,
+            (article_id,),
+        ).fetchone()
+    finally:
+        if should_close:
+            conn.close()
+
+
+def save_article(form, article_id=None):
+    """Insert a new article or update an existing one. Returns True on success."""
+    values = (
+        form["title"],
+        form["category"],
+        form["summary"],
+        build_stored_content(form),
+        form["source_name"],
+        form["source_url"],
+        form["published_at"],
+    )
+
+    conn, should_close = get_db_connection()
+    try:
+        if article_id is None:
+            conn.execute(
+                """
+                INSERT INTO articles (
+                    title,
+                    category,
+                    summary,
+                    content,
+                    source_name,
+                    source_url,
+                    published_at
+                )
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+                """,
+                values,
+            )
+        else:
+            conn.execute(
+                """
+                UPDATE articles
+                SET
+                    title = ?,
+                    category = ?,
+                    summary = ?,
+                    content = ?,
+                    source_name = ?,
+                    source_url = ?,
+                    published_at = ?
+                WHERE id = ?
+                """,
+                values + (article_id,),
+            )
+        conn.commit()
+        return True
+    except sqlite3.Error:
+        conn.rollback()
+        return False
+    finally:
+        if should_close:
+            conn.close()
+
+
+def render_article_form(form, errors, mode, form_action):
+    """Render the shared add / edit form (status 400 when validation fails)."""
+    status_code = 400 if errors else 200
+    return render_template(
+        "news/form.html",
+        form=form,
+        errors=errors,
+        mode=mode,
+        form_action=form_action,
+        categories=article_category_choices,
+    ), status_code
+
+
+@news_bp.route("/admin")
+@admin_required
+def admin():
+    """Admin list of all articles, newest first."""
+    conn, should_close = get_db_connection()
+    try:
+        rows = conn.execute(
+            """
+            SELECT
+                id,
+                title,
+                category,
+                summary,
+                source_name,
+                published_at
+            FROM articles
+            ORDER BY id DESC
+            """
+        ).fetchall()
+    finally:
+        if should_close:
+            conn.close()
+
+    articles = [build_article_view(row) for row in rows]
+    return render_template("news/admin.html", articles=articles)
+
+
+# Both the contract routes (/admin/add, /admin/edit/<id>, /admin/delete/<id>)
+# and the requested aliases (/admin/create, /admin/<id>/edit, /admin/<id>/delete)
+# are registered on each view function so both URL conventions work seamlessly.
+@news_bp.route("/admin/create", methods=["GET", "POST"])
+@news_bp.route("/admin/add", methods=["GET", "POST"])
+@admin_required
+def add():
+    """Show the empty article form and create a new article."""
+    form_action = url_for("news.add")
+
+    if request.method == "GET":
+        return render_article_form(empty_article_form(), {}, "add", form_action)
+
+    form = read_article_form()
+    errors = validate_article_form(form)
+
+    if not errors:
+        if save_article(form):
+            flash("Article added successfully.", "success")
+            return redirect(url_for("news.admin"))
+        errors["form"] = "The article could not be saved. Please try again."
+
+    return render_article_form(form, errors, "add", form_action)
+
+
+@news_bp.route("/admin/<int:article_id>/edit", methods=["GET", "POST"])
+@news_bp.route("/admin/edit/<int:article_id>", methods=["GET", "POST"])
+@admin_required
+def edit(article_id):
+    """Show the filled-in article form and update the article."""
+    row = fetch_article_row(article_id)
+    if row is None:
+        flash("Article not found.", "error")
+        return redirect(url_for("news.admin"))
+
+    form_action = url_for("news.edit", article_id=article_id)
+
+    if request.method == "GET":
+        return render_article_form(article_row_to_form(row), {}, "edit", form_action)
+
+    form = read_article_form()
+    errors = validate_article_form(form)
+
+    if not errors:
+        if save_article(form, article_id):
+            flash("Article updated successfully.", "success")
+            return redirect(url_for("news.admin"))
+        errors["form"] = "The article could not be saved. Please try again."
+
+    return render_article_form(form, errors, "edit", form_action)
+
+
+@news_bp.route("/admin/<int:article_id>/delete", methods=["POST"])
+@news_bp.route("/admin/delete/<int:article_id>", methods=["POST"])
+@admin_required
+def delete(article_id):
+    """Delete one article (POST only, protected by CSRF)."""
+    conn, should_close = get_db_connection()
+    try:
+        cursor = conn.execute(
+            "DELETE FROM articles WHERE id = ?",
+            (article_id,),
+        )
+        conn.commit()
+        deleted_count = cursor.rowcount
+    finally:
+        if should_close:
+            conn.close()
+
+    if deleted_count:
+        flash("Article deleted successfully.", "success")
+    else:
+        flash("Article not found.", "error")
+    return redirect(url_for("news.admin"))
