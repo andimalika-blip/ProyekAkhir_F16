@@ -1,42 +1,51 @@
 """Exercise the tutorial catalog and its integration with the shared Flask app."""
 
 import secrets
-from functools import wraps
+import tempfile
+from pathlib import Path
 from unittest import TestCase
 from unittest.mock import patch
 
-from flask import redirect, session, url_for
 from markupsafe import escape
+from werkzeug.security import generate_password_hash
 
 import auth
 from app import app
+from database import get_db, init_db
 from learning import load_tutorials
 
 
-def mock_login_required(view):
-    """Simulate the Anggota 1 decorator contract without creating accounts."""
-    @wraps(view)
-    def check_session(*args, **kwargs):
-        if not session.get("user_id"):
-            return redirect(url_for("auth.login"))
-        return view(*args, **kwargs)
-
-    return check_session
-
-
-class LearningTests(TestCase):
+class learning_tests(TestCase):
     def setUp(self):
-        config = patch.dict(app.config, TESTING=True, SECRET_KEY=secrets.token_hex(32))
+        self.temp_dir = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp_dir.cleanup)
+
+        config = patch.dict(
+            app.config,
+            TESTING=True,
+            SECRET_KEY=secrets.token_hex(32),
+            DATABASE=str(Path(self.temp_dir.name) / "test.db"),
+        )
         config.start()
         self.addCleanup(config.stop)
-        auth_mock = patch.object(auth, "login_required", mock_login_required, create=True)
-        auth_mock.start()
-        self.addCleanup(auth_mock.stop)
+
+        with app.app_context():
+            init_db()
+
         self.client = app.test_client()
 
     def sign_in(self):
+        with app.app_context():
+            db = get_db()
+            cursor = db.execute(
+                "INSERT INTO users (username, password_hash, role) VALUES (?, ?, ?)",
+                ("test_reader", generate_password_hash("Demo1234"), "user"),
+            )
+            user_id = cursor.lastrowid
+            db.commit()
+
         with self.client.session_transaction() as user_session:
-            user_session.update(user_id=1, username="test_reader", role="user")
+            user_session.update(user_id=user_id, username="test_reader", role="user")
 
     def test_catalog_has_four_apps_and_twelve_unique_tutorials(self):
         catalog = load_tutorials()
