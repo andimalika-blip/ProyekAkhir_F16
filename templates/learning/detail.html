@@ -45,8 +45,7 @@
         </div>
 
         <div class="learning_progress_track"
-             style="--step_count: {{ total_steps }};"
-             aria-hidden="true">
+            aria-hidden="true">
             {% for step in tutorial.steps %}
             <span class="learning_progress_segment{% if loop.first %} is_filled{% endif %}"
                   data-progress-segment="{{ loop.index0 }}"></span>

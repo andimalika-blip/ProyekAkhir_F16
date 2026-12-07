@@ -90,7 +90,7 @@
                         <form method="POST"
                               action="{{ url_for('news.delete', article_id=article.id) }}"
                               class="news_inline_form"
-                              onsubmit="return confirm('Delete this article?');">
+                              data-confirm-delete>
                             <input type="hidden"
                                    name="csrf_token"
                                    value="{{ csrf_token() }}">
@@ -124,4 +124,7 @@
     </div>
     {% endif %}
 </div>
+{% endblock %}
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/news_admin.js') }}" defer></script>
 {% endblock %}

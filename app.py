@@ -18,6 +18,7 @@ from learning import learning_bp
 from news import news_bp
 from database import init_app
 from rate_limit import check_auth_rate_limit
+from security_headers import apply_security_headers
 
 
 app = Flask(__name__)
@@ -47,10 +48,12 @@ if is_production:
 
 app.config["AUTH_RATE_LIMIT_ENABLED"] = is_production
 app.config["TRUST_PYTHONANYWHERE_PROXY"] = False
+app.config["SECURITY_HSTS_ENABLED"] = False
 
 csrf = CSRFProtect(app)
 
 app.before_request(check_auth_rate_limit)
+app.after_request(apply_security_headers)
 
 init_app(app)
 
