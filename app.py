@@ -21,9 +21,28 @@ from database import init_app
 
 app = Flask(__name__)
 
+is_production = (
+    os.environ.get("APP_ENV", "development") == "production"
+)
+
 app.config["SECRET_KEY"] = os.environ["SECRET_KEY"]
+
+app.config["DEBUG"] = not is_production
+
 app.config["SESSION_COOKIE_HTTPONLY"] = True
 app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+app.config["SESSION_COOKIE_SECURE"] = is_production
+
+app.config["MAX_CONTENT_LENGTH"] = 1024 * 1024
+app.config["MAX_FORM_MEMORY_SIZE"] = 128 * 1024
+app.config["MAX_FORM_PARTS"] = 100
+
+if is_production:
+    if len(app.config["SECRET_KEY"]) < 32:
+        raise RuntimeError(
+            "Production SECRET_KEY must contain "
+            "at least 32 characters."
+        )
 
 csrf = CSRFProtect(app)
 
@@ -77,4 +96,4 @@ def handle_csrf_error(error):
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=not is_production)
