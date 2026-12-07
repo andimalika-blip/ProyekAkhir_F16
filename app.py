@@ -17,6 +17,7 @@ from auth import auth_bp, login_required
 from learning import learning_bp
 from news import news_bp
 from database import init_app
+from rate_limit import check_auth_rate_limit
 
 
 app = Flask(__name__)
@@ -44,7 +45,12 @@ if is_production:
             "at least 32 characters."
         )
 
+app.config["AUTH_RATE_LIMIT_ENABLED"] = is_production
+app.config["TRUST_PYTHONANYWHERE_PROXY"] = False
+
 csrf = CSRFProtect(app)
+
+app.before_request(check_auth_rate_limit)
 
 init_app(app)
 
