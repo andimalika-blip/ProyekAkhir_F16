@@ -1,0 +1,42 @@
+/* Auth layout from the iOS exploration and desktop Figma frames.
+   Original decorative SVGs are pending; no replacement artwork is embedded. */
+.signed_out:has(.account_layout) .site_header { display: none; }
+.signed_out:has(.account_layout) .site_main { padding-top: 38px; }
+.account_layout { width: 100%; max-width: 480px; margin-inline: auto; }
+.account_illustration { display: none; }
+.account_form { display: flex; flex-direction: column; gap: var(--form_gap); min-width: 0; }
+.account_mobile_brand { margin: 0 0 5px; text-align: center; font-size: 21px; font-weight: 600; line-height: 27px; }
+.account_form h1 { margin: 0; font-size: var(--auth_heading_size); line-height: 1.08; letter-spacing: -.85px; text-align: center; }
+.account_fields_form, .account_fields { display: flex; flex-direction: column; gap: var(--form_gap); }
+.account_fields { gap: 0; border: 1px solid var(--color_border); border-radius: var(--radius_field); background: var(--color_surface); padding-inline: 16px; }
+.account_field + .account_field { border-top: 1px solid var(--color_separator); }
+.account_field label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.account_input_row { display: flex; align-items: center; min-height: var(--field_height); gap: 4px; }
+.account_input_row input { flex: 1; min-width: 0; width: 100%; font: inherit; font-weight: 500; line-height: 25px; min-height: var(--field_height); color: var(--color_text); background: transparent; border: 0; padding: 12px 0; border-radius: 4px; }
+.account_input_row input::placeholder { color: var(--color_muted); opacity: 1; }
+.account_input_row input:focus-visible { outline-offset: -3px; }
+.password_toggle { flex: 0 0 auto; min-width: 44px; min-height: 44px; font: inherit; font-size: 14px; font-weight: 600; color: var(--color_primary); border: 0; background: transparent; cursor: pointer; padding: 4px; }
+.password_toggle[hidden] { display: none; }
+.account_submit, .account_switch { display: flex; align-items: center; justify-content: center; min-height: var(--button_height); width: 100%; font: inherit; font-size: 18px; font-weight: 600; line-height: 24px; border-radius: var(--radius_button); text-decoration: none; padding: 11px 15px; cursor: pointer; }
+.account_submit { border: 0; color: white; background: var(--color_primary); }
+.account_submit:hover { background: var(--color_primary_hover); }
+.account_switch { color: var(--color_primary); background: transparent; min-height: 44px; }
+.account_switch:hover { text-decoration: underline; }
+@media (min-width: 900px) {
+    .signed_out:has(.account_layout) .site_header { display: block; }
+    .signed_out:has(.account_layout) .site_main { min-height: calc(100dvh - 67px); display: flex; flex-direction: column; justify-content: center; padding-block: 40px; }
+    .account_layout { max-width: 1200px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border: 1px solid #D6E3EF; background: white; border-radius: 24px; }
+    .account_illustration { display: block; background: var(--gradient_brand); border-radius: 23px; }
+    .account_mobile_brand { display: none; }
+    .account_form { padding: 38px 40px; }
+    .account_form h1 { text-align: left; line-height: 52px; letter-spacing: -.55px; }
+    .account_fields { gap: 19px; border: 0; padding: 0; background: transparent; }
+    .account_field { display: flex; flex-direction: column; gap: 7px; }
+    .account_field + .account_field { border: 0; }
+    .account_field label { position: static; width: auto; height: auto; clip-path: none; font-weight: 700; line-height: 24px; white-space: normal; }
+    .account_input_row { border: 1px solid #869EB5; border-radius: 10px; padding-inline: 14px; }
+    .account_input_row input { min-height: 52px; padding-block: 10px; }
+    .account_input_row input::placeholder { color: transparent; }
+    .account_submit, .account_switch { font-weight: 700; }
+    .account_switch { border: 1px solid #B4C9DB; min-height: 48px; }
+}

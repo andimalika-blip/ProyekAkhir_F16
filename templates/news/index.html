@@ -6,59 +6,148 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='css/news.css') }}">
 {% endblock %}
 
+{% macro render_category_section(section, layout_modifier='') %}
+<section class="news_section {{ layout_modifier }}"
+         aria-labelledby="news_heading_{{ section.key }}">
+    <h2 class="news_section_banner news_section_banner_{{ section.key }}"
+        id="news_heading_{{ section.key }}">
+        {{ section.label }}
+    </h2>
+
+    <ul class="news_card_list news_card_list_{{ section.key }}" role="list">
+        {% for article in section.articles %}
+        <li class="news_card_item">
+            <a class="news_card"
+               href="{{ url_for('news.detail', article_id=article.id) }}">
+                <div class="news_card_body">
+                    <h3 class="news_card_title">{{ article.title }}</h3>
+                    <p class="news_card_summary">{{ article.summary }}</p>
+                </div>
+
+                <span class="news_card_cta">
+                    <span>Read article</span>
+                    <svg class="news_icon_arrow"
+                         width="16"
+                         height="16"
+                         viewBox="0 0 16 16"
+                         fill="none"
+                         aria-hidden="true">
+                        <path d="M3.333 8h9.334M8.667 4l4 4-4 4"
+                              stroke="currentColor"
+                              stroke-width="1.75"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"/>
+                    </svg>
+                </span>
+
+                <span class="news_card_chevron" aria-hidden="true">
+                    <svg width="18"
+                         height="18"
+                         viewBox="0 0 20 20"
+                         fill="none">
+                        <path d="M7.5 5l5 5-5 5"
+                              stroke="currentColor"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </a>
+        </li>
+        {% endfor %}
+    </ul>
+</section>
+{% endmacro %}
+
 {% block content %}
-<section class="news" aria-labelledby="news_title">
-    <header class="news_header news_header_row">
-        <div>
-            <h1 id="news_title">News &amp; Safety</h1>
-            <p>Stay informed about scams, online gambling, and digital safety.</p>
+<div class="news_shell" aria-labelledby="news_page_title">
+    {% if selected_category != 'all' %}
+    <a class="news_back_link" href="{{ url_for('news.index') }}">
+        <span class="news_back_mobile">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M12.5 15l-5-5 5-5"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"/>
+            </svg>
+            <span>News &amp; Safety</span>
+        </span>
+        <span class="news_back_desktop">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M12.667 8H3.333M7.333 4l-4 4 4 4"
+                      stroke="currentColor"
+                      stroke-width="1.75"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"/>
+            </svg>
+            <span>All News &amp; Safety</span>
+        </span>
+    </a>
+    {% endif %}
+
+    <header class="news_page_header">
+        <div class="news_page_header_copy">
+            <h1 class="news_page_title" id="news_page_title">News &amp; Safety</h1>
+            <p class="news_page_subtitle">Spot scams and stay safe online.</p>
         </div>
+
         {% if session.get("role") == "admin" %}
-        <a class="news_button news_button_inline" href="{{ url_for('news.admin') }}">
+        <a class="news_manage_btn" href="{{ url_for('news.admin') }}">
             Manage News
         </a>
         {% endif %}
     </header>
 
     {% for message_category, message_text in flash_messages %}
-    <div class="alert alert_error" role="alert">{{ message_text }}</div>
+    <div class="news_alert news_alert_{{ message_category }}" role="alert">
+        {{ message_text }}
+    </div>
     {% endfor %}
 
-    <nav class="news_filter_bar" aria-label="Filter articles by category">
-        {% for item in categories %}
-        {% set is_active = (item.value == selected_category) %}
-        <a class="news_filter_tab{% if is_active %} news_filter_tab_active{% endif %}"
-           href="{{ url_for('news.index') if item.value == 'all' else url_for('news.index', category=item.value) }}"
-           {% if is_active %}aria-current="page"{% endif %}>
-            {{ item.label }}
-        </a>
-        {% endfor %}
-    </nav>
+    {% if news_sections %}
+        {% if selected_category == 'all' %}
+            {% set scam_sec = sections_by_key.get('scam') %}
+            {% set judol_sec = sections_by_key.get('judol') %}
+            {% set keamanan_sec = sections_by_key.get('keamanan') %}
+            {% set has_scam = scam_sec and scam_sec.articles %}
+            {% set has_judol = judol_sec and judol_sec.articles %}
+            {% set has_keamanan = keamanan_sec and keamanan_sec.articles %}
 
-    {% if news_list %}
-    <ul class="news_grid" role="list">
-        {% for article in news_list %}
-        <li class="news_card">
-            <span class="news_category">{{ article.category_label }}</span>
-            <h2 class="news_card_title">{{ article.title }}</h2>
-            <p class="news_source">Source: {{ article.source_name }}</p>
-            <a class="news_button"
-               href="{{ url_for('news.detail', article_id=article.id) }}"
-               aria-label="Read Article: {{ article.title }}">
-                Read Article
-            </a>
-        </li>
-        {% endfor %}
-    </ul>
+            <div class="news_sections_stack">
+                {% if has_scam %}
+                {{ render_category_section(scam_sec, 'news_section_scam') }}
+                {% endif %}
+
+                {% if has_judol and has_keamanan %}
+                <div class="news_split_row">
+                    {{ render_category_section(judol_sec, 'news_section_split_wide') }}
+                    {{ render_category_section(keamanan_sec, 'news_section_split_narrow') }}
+                </div>
+                {% elif has_judol %}
+                {{ render_category_section(judol_sec, 'news_section_filtered') }}
+                {% elif has_keamanan %}
+                {{ render_category_section(keamanan_sec, 'news_section_filtered') }}
+                {% endif %}
+            </div>
+        {% else %}
+            <div class="news_sections_stack">
+                {% for section in news_sections %}
+                {{ render_category_section(section, 'news_section_filtered') }}
+                {% endfor %}
+            </div>
+        {% endif %}
     {% elif selected_category != 'all' %}
-    <div class="news_empty">
-        <p>There are no articles in this category yet.</p>
-        <a class="news_button" href="{{ url_for('news.index') }}">Show All Articles</a>
+    <div class="news_empty_card">
+        <p class="news_empty_text">There are no articles in this category yet.</p>
+        <a class="news_primary_btn" href="{{ url_for('news.index') }}">
+            Show All Articles
+        </a>
     </div>
     {% else %}
-    <div class="news_empty">
-        <p>No articles are available yet. Please check back later.</p>
+    <div class="news_empty_card">
+        <p class="news_empty_text">No articles are available yet. Please check back later.</p>
     </div>
     {% endif %}
-</section>
+</div>
 {% endblock %}

@@ -1,76 +1,47 @@
-
 {% extends "base.html" %}
-
-{% block title %}
-Sign Up - Sahabat Lansia
+{% block title %}Sign Up - Sahabat Lansia{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
 {% endblock %}
-
 {% block content %}
-
-<section class="auth_card">
-
-    <h1>Create Your Account</h1>
-
-    <p>Sign up to start learning with Sahabat Lansia.</p>
-
-    <form method="POST" action="{{ url_for('auth.register') }}">
-
-        <input type="hidden"
-               name="csrf_token"
-               value="{{ csrf_token() }}">
-
-        <div class="form_group">
-            <label for="username">Username</label>
-
-            <input type="text"
-                   id="username"
-                   name="username"
-                   value="{{ username }}"
-                   minlength="3"
-                   maxlength="30"
-                   autocomplete="username"
-                   placeholder="Enter your username"
-                   required>
-        </div>
-
-        <div class="form_group">
-            <label for="password">Password</label>
-
-            <input type="password"
-                   id="password"
-                   name="password"
-                   minlength="8"
-                   maxlength="128"
-                   autocomplete="new-password"
-                   placeholder="At least 8 characters"
-                   required>
-        </div>
-
-        <div class="form_group">
-            <label for="confirm_password">
-                Confirm Password
-            </label>
-
-            <input type="password"
-                   id="confirm_password"
-                   name="confirm_password"
-                   maxlength="128"
-                   autocomplete="new-password"
-                   placeholder="Enter your password again"
-                   required>
-        </div>
-
-        <button type="submit" class="button auth_button">
-            Sign Up
-        </button>
-
-    </form>
-
-    <p class="auth_footer">
-        Already have an account?
-        <a href="{{ url_for('auth.login') }}">Log In</a>
-    </p>
-
+<section class="account_layout" aria-labelledby="account_heading">
+    <div class="account_illustration" aria-hidden="true"></div>
+    <div class="account_form">
+        <p class="account_mobile_brand">Sahabat Lansia</p>
+        <h1 id="account_heading">Sign Up</h1>
+        <form method="POST" action="{{ url_for('auth.register') }}" class="account_fields_form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="account_fields">
+                <div class="account_field">
+                    <label for="username">Username</label>
+                    <div class="account_input_row">
+                        <input id="username" name="username" type="text" autocomplete="username"
+                               maxlength="30" minlength="3" value="{{ username }}" placeholder="Username" required>
+                    </div>
+                </div>
+                <div class="account_field">
+                    <label for="password">Password</label>
+                    <div class="account_input_row">
+                        <input id="password" name="password" type="password" autocomplete="new-password"
+                               maxlength="128" minlength="8" placeholder="Password" required>
+                        <button type="button" class="password_toggle" data_password_target="password" aria-controls="password" aria-label="Show password" hidden>Show</button>
+                    </div>
+                </div>
+                <div class="account_field">
+                    <label for="confirm_password">Confirm Password</label>
+                    <div class="account_input_row">
+                        <input id="confirm_password" name="confirm_password" type="password" autocomplete="new-password"
+                               maxlength="128" placeholder="Confirm Password" required>
+                        <button type="button" class="password_toggle" data_password_target="confirm_password" aria-controls="confirm_password" aria-label="Show confirm password" hidden>Show</button>
+                    </div>
+                </div>
+            </div>
+            <button type="submit" class="account_submit">Sign Up</button>
+        </form>
+        <a class="account_switch" href="{{ url_for('auth.login') }}">Log In</a>
+    </div>
 </section>
-
+{% endblock %}
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/auth.js') }}" defer></script>
 {% endblock %}

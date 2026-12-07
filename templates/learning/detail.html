@@ -7,41 +7,136 @@
 {% endblock %}
 
 {% block content %}
-<article class="learning learning_reading" aria-labelledby="learning_title">
+{% set total_steps = tutorial.steps | length %}
+<article class="learning learning_reading"
+         aria-labelledby="learning_title"
+         data-tutorial-stepper
+         data-total-steps="{{ total_steps }}"
+         data-finish-url="{{ url_for('learning.apps', app_id=selected_app.id) }}"
+         data-finish-label="Done: {{ selected_app.name }}">
     <a class="learning_back" href="{{ url_for('learning.apps', app_id=selected_app.id) }}">
-        Back to {{ selected_app.name }} Tutorials
+        <svg class="learning_back_chevron"
+             width="18"
+             height="18"
+             viewBox="0 0 20 20"
+             fill="none"
+             aria-hidden="true">
+            <path d="M12.5 15l-5-5 5-5"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"/>
+        </svg>
+        <span>{{ selected_app.name }}</span>
     </a>
 
-    <header class="learning_header">
+    <header class="learning_header learning_detail_header">
         <h1 id="learning_title">{{ tutorial.title }}</h1>
     </header>
 
-    <ol class="learning_steps">
+    <div class="learning_progress" data-progress-bar>
+        <div class="learning_progress_meta">
+            <span class="learning_progress_label">Your progress</span>
+            <span class="learning_progress_status"
+                  data-step-status
+                  aria-live="polite">
+                Step 1 of {{ total_steps }}
+            </span>
+        </div>
+
+        <div class="learning_progress_track"
+             style="--step_count: {{ total_steps }};"
+             aria-hidden="true">
+            {% for step in tutorial.steps %}
+            <span class="learning_progress_segment{% if loop.first %} is_filled{% endif %}"
+                  data-progress-segment="{{ loop.index0 }}"></span>
+            {% endfor %}
+        </div>
+    </div>
+
+    <ol class="learning_steps" data-steps-list>
         {% for step in tutorial.steps %}
-        <li>
-            <p>{{ step.text }}</p>
-            {% if step.image %}
-            <img src="{{ url_for('static', filename=step.image) }}" alt="" loading="lazy">
-            {% endif %}
+        <li class="learning_step_card{% if loop.first %} is_active{% endif %}"
+            data-step-card="{{ loop.index0 }}">
+            <p class="learning_step_eyebrow">Step {{ loop.index }}</p>
+            <h2 class="learning_step_heading">
+                {{ step.heading if step.heading else ('Step ' ~ loop.index) }}
+            </h2>
+
+            <div class="learning_media_box">
+                {% if step.image %}
+                <img class="learning_step_img"
+                     src="{{ url_for('static', filename=step.image) }}"
+                     alt="Step {{ loop.index }}: {{ step.heading if step.heading else tutorial.title }}"
+                     loading="{% if loop.first %}eager{% else %}lazy{% endif %}">
+                {% else %}
+                <div class="learning_media_placeholder" aria-hidden="true">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                        <rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.8"/>
+                        <circle cx="8.5" cy="9.5" r="1.5" fill="currentColor"/>
+                        <path d="M21 15l-4.5-4.5L7 20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span>Tutorial screenshot</span>
+                </div>
+                {% endif %}
+            </div>
+
+            <p class="learning_step_text">{{ step.text }}</p>
         </li>
         {% endfor %}
     </ol>
 
+    <div class="learning_step_controls" data-step-controls hidden>
+        <button type="button"
+                class="learning_step_btn learning_step_btn_prev"
+                data-step-prev>
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M15.8 10H4.2M9.2 5l-5 5 5 5"
+                      stroke="currentColor"
+                      stroke-width="1.9"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"/>
+            </svg>
+            <span>Previous</span>
+        </button>
+
+        <button type="button"
+                class="learning_step_btn learning_step_btn_next"
+                data-step-next>
+            <span data-step-next-label>Next</span>
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4.2 10h11.6M10.8 5l5 5-5 5"
+                      stroke="currentColor"
+                      stroke-width="1.9"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"/>
+            </svg>
+        </button>
+    </div>
+
     {% if previous_tutorial or next_tutorial %}
     <nav class="learning_tutorial_nav" aria-label="More {{ selected_app.name }} tutorials">
         {% if previous_tutorial %}
-        <a class="learning_lesson_link" rel="prev" href="{{ url_for('learning.detail', tutorial_id=previous_tutorial.id) }}">
-            <strong>Previous</strong>
+        <a class="learning_lesson_link"
+           rel="prev"
+           href="{{ url_for('learning.detail', tutorial_id=previous_tutorial.id) }}">
+            <strong>Previous tutorial</strong>
             {{ previous_tutorial.title }}
         </a>
         {% endif %}
         {% if next_tutorial %}
-        <a class="learning_lesson_link" rel="next" href="{{ url_for('learning.detail', tutorial_id=next_tutorial.id) }}">
-            <strong>Next</strong>
+        <a class="learning_lesson_link"
+           rel="next"
+           href="{{ url_for('learning.detail', tutorial_id=next_tutorial.id) }}">
+            <strong>Next tutorial</strong>
             {{ next_tutorial.title }}
         </a>
         {% endif %}
     </nav>
     {% endif %}
 </article>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/learning.js') }}" defer></script>
 {% endblock %}

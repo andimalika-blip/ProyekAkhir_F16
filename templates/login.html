@@ -1,60 +1,39 @@
-
 {% extends "base.html" %}
-
-{% block title %}
-Log In - Sahabat Lansia
+{% block title %}Log In - Sahabat Lansia{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
 {% endblock %}
-
 {% block content %}
-
-<section class="auth_card">
-
-    <h1>Welcome Back</h1>
-
-    <p>Log in to continue learning with Sahabat Lansia.</p>
-
-    <form method="POST" action="{{ url_for('auth.login') }}">
-
-        <input type="hidden"
-               name="csrf_token"
-               value="{{ csrf_token() }}">
-
-        <div class="form_group">
-            <label for="username">Username</label>
-
-            <input type="text"
-                   id="username"
-                   name="username"
-                   value="{{ username }}"
-                   maxlength="30"
-                   autocomplete="username"
-                   placeholder="Enter your username"
-                   required>
-        </div>
-
-        <div class="form_group">
-            <label for="password">Password</label>
-
-            <input type="password"
-                   id="password"
-                   name="password"
-                   maxlength="128"
-                   autocomplete="current-password"
-                   placeholder="Enter your password"
-                   required>
-        </div>
-
-        <button type="submit" class="button auth_button">
-            Log In
-        </button>
-
-    </form>
-
-    <p class="auth_footer">
-        Don't have an account?
-        <a href="{{ url_for('auth.register') }}">Sign Up</a>
-    </p>
-
+<section class="account_layout" aria-labelledby="account_heading">
+    <div class="account_illustration" aria-hidden="true"></div>
+    <div class="account_form">
+        <p class="account_mobile_brand">Sahabat Lansia</p>
+        <h1 id="account_heading">Log In</h1>
+        <form method="POST" action="{{ url_for('auth.login') }}" class="account_fields_form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="account_fields">
+                <div class="account_field">
+                    <label for="username">Username</label>
+                    <div class="account_input_row">
+                        <input id="username" name="username" type="text" autocomplete="username"
+                               maxlength="30" value="{{ username }}" placeholder="Username" required>
+                    </div>
+                </div>
+                <div class="account_field">
+                    <label for="password">Password</label>
+                    <div class="account_input_row">
+                        <input id="password" name="password" type="password" autocomplete="current-password"
+                               maxlength="128" placeholder="Password" required>
+                        <button type="button" class="password_toggle" data_password_target="password" aria-controls="password" aria-label="Show password" hidden>Show</button>
+                    </div>
+                </div>
+            </div>
+            <button type="submit" class="account_submit">Log In</button>
+        </form>
+        <a class="account_switch" href="{{ url_for('auth.register') }}">Sign Up</a>
+    </div>
 </section>
-
+{% endblock %}
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/auth.js') }}" defer></script>
 {% endblock %}

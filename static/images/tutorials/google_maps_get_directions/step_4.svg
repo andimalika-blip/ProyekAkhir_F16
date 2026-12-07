@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 360" width="680" height="360" role="img">
+  <defs>
+    <clipPath id="screen_clip">
+      <rect x="150" y="12" width="380" height="336" rx="22"/>
+    </clipPath>
+    <filter id="card_shadow" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#0F172A" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  <rect width="680" height="360" rx="14" fill="#EEF2F8"/>
+  <rect x="145" y="7" width="390" height="346" rx="26" fill="#1E293B" filter="url(#card_shadow)"/>
+  <g clip-path="url(#screen_clip)">
+    <rect x="150" y="12" width="380" height="336" fill="#FFFFFF"/>
+    <!-- Android Status Bar -->
+    <rect x="150" y="12" width="380" height="26" fill="#0F172A" fill-opacity="0.06"/>
+    <text x="168" y="29" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#334155">9:41</text>
+    <circle cx="340" cy="25" r="4.5" fill="#1E293B"/>
+    <text x="478" y="29" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#334155">5G 98%</text>
+    <g transform="translate(150, 38)">
+      
+      
+      <rect x="0" y="0" width="380" height="310" fill="#E8EAED"/>
+      <rect x="24" y="40" width="120" height="96" rx="10" fill="#CEEAD6"/>
+      <path d="M0 156 L380 156 M152 0 L152 310 M268 0 L268 310" stroke="#FFFFFF" stroke-width="14"/>
+      <path d="M0 84 L380 116" stroke="#FDE68A" stroke-width="10"/>
+      
+      <path d="M92 214 L152 172 L212 172 L268 112" stroke="#1A73E8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <circle cx="92" cy="214" r="8" fill="#1A73E8" stroke="#FFFFFF" stroke-width="3"/>
+      
+      <path d="M268 78c-10 0-18 8-18 18 0 12 18 28 18 28s18-16 18-28c0-10-8-18-18-18z" fill="#EA4335"/>
+      <circle cx="268" cy="96" r="6" fill="#FFFFFF"/>
+      <rect x="0" y="0" width="380" height="102" fill="#FFFFFF"/>
+      <text x="20" y="28" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">Your location to City Park Clinic</text>
+      <!-- Travel modes -->
+      <rect x="16" y="48" width="108" height="38" rx="19" fill="#E8F0FE"/>
+      <text x="70" y="72" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#1A73E8">Drive 18m</text>
+      <rect x="134" y="48" width="114" height="38" rx="19" fill="#F1F5F9"/>
+      <text x="191" y="72" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#334155">Transit 25m</text>
+      <rect x="258" y="48" width="104" height="38" rx="19" fill="#F1F5F9"/>
+      <text x="310" y="72" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#334155">Walk 35m</text>
+      
+      <rect x="10" y="42" width="358" height="50" rx="22" fill="#E11D48" fill-opacity="0.08" stroke="#E11D48" stroke-width="3"/>
+      <circle cx="364" cy="46" r="6" fill="#E11D48"/>
+    </g>
+  </g>
+  
+  <g transform="translate(18, 178)">
+    <rect x="0" y="0" width="118" height="44" rx="10" fill="#0057CF"/>
+    <text x="59" y="27" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Travel Mode</text>
+  </g>
+</svg>

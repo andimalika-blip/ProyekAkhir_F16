@@ -1,0 +1,30 @@
+/* Home: iOS exploration on mobile, original Figma desktop at 900px.
+   Original decorative SVGs are pending; no replacement artwork is used. */
+.home_dashboard { display: grid; gap: var(--content_gap); min-width: 0; }
+.home_welcome h1 { margin: 0; font-size: var(--heading_size); line-height: 1.075; letter-spacing: -.85px; font-weight: 700; overflow-wrap: anywhere; }
+.home_features { display: grid; grid-template-columns: minmax(0, 1fr); gap: 21px; }
+.home_widget { display: flex; flex-direction: column; align-items: flex-start; gap: 9px; min-width: 0; padding: 17px 19px; border-radius: var(--radius_card); }
+.home_widget h2 { margin: 0; font-size: var(--widget_heading_size); font-weight: 700; line-height: 29px; min-height: 46px; display: flex; align-items: center; overflow-wrap: anywhere; }
+.home_widget p { margin: 0; max-width: 250px; font-size: 18px; line-height: 24px; }
+.home_learning { background: var(--gradient_learning); color: white; }
+.home_learning p { color: #F4F8FF; }
+.home_safety { background: var(--gradient_safety); color: var(--color_text); }
+.home_safety p { color: #264F44; }
+.home_action { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; max-width: 100%; padding: 11px 15px; border-radius: 25px; background: var(--color_surface); color: var(--color_primary); font-size: 18px; line-height: 24px; font-weight: 600; text-decoration: none; text-align: center; }
+.home_safety .home_action { color: var(--color_safety); }
+.home_action:hover { text-decoration: underline; }
+.home_learning .home_action:focus-visible { outline-color: white; }
+@media (min-width: 900px) {
+    .home_dashboard { gap: 28px; }
+    .home_welcome { display: flex; align-items: center; min-height: 174px; padding: 36px 32px; border-radius: 21px; background: var(--gradient_brand); color: white; }
+    .home_welcome h1 { font-size: 54px; line-height: 62px; letter-spacing: -.55px; }
+    .home_features { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .home_widget { min-height: 213px; padding: 28px; border-radius: 20px; gap: 7px; color: var(--color_text); }
+    .home_learning { background: #E6F0FB; border: 1px solid #CEE0F1; }
+    .home_safety { background: #E6F3EC; border: 1px solid #CDDFD6; }
+    .home_widget h2 { min-height: 54px; font-size: 33px; line-height: 38px; letter-spacing: -.55px; }
+    .home_widget p { max-width: none; color: #405970; line-height: 26px; }
+    .home_action { margin-top: auto; background: var(--color_primary); color: white; border-radius: 10px; padding: 12px 16px; font-weight: 700; }
+    .home_safety .home_action { background: #16664B; color: white; }
+    .home_learning .home_action:focus-visible { outline-color: var(--focus_color); }
+}

@@ -1,58 +1,22 @@
-
 {% extends "base.html" %}
-
-{% block title %}
-Home - Sahabat Lansia
+{% block title %}Home - Sahabat Lansia{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
 {% endblock %}
-
 {% block content %}
-
-<section class="hero">
-    
-{% if session.get("user_id") %}
-
-    <h1>Welcome, {{ session.get("username") }}!</h1>
-
-{% else %}
-
-    <h1>Welcome to Sahabat Lansia</h1>
-
-{% endif %}
-
-
-    <p>Learn, connect, and stay safe online.</p>
-</section>
-
-<section class="feature_grid">
-
-    <article class="feature_card">
-        <h2>App Tutorials</h2>
-
-        <p>
-            Learn how to use everyday applications
-            with simple, step-by-step guides.
-        </p>
-
-        <a class="button"
-           href="{{ url_for('learning.index') }}">
-            Start Learning
-        </a>
-    </article>
-
-    <article class="feature_card">
-        <h2>News &amp; Safety</h2>
-
-        <p>
-            Stay informed about scams, online gambling,
-            and digital safety.
-        </p>
-
-        <a class="button"
-           href="{{ url_for('news.index') }}">
-            Read Articles
-        </a>
-    </article>
-
-</section>
-
+<div class="home_dashboard">
+    <section class="home_welcome" aria-labelledby="welcome_heading">
+        <h1 id="welcome_heading">Welcome, {{ session.get('username') }}!</h1>
+    </section>
+    <section class="home_features" aria-label="Explore Sahabat Lansia">
+        <article class="home_widget home_learning">
+            <h2>App Tutorials</h2>
+            <a class="home_action" href="{{ url_for('learning.index') }}">Start Learning</a>
+        </article>
+        <article class="home_widget home_safety">
+            <h2>News &amp; Safety</h2>
+            <a class="home_action" href="{{ url_for('news.index') }}">Read Articles</a>
+        </article>
+    </section>
+</div>
 {% endblock %}
