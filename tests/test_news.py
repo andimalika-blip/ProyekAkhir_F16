@@ -64,46 +64,39 @@ class news_tests(TestCase):
         self.seed_articles()
         self.assertEqual([dict(row) for row in self.get_articles()], before)
 
-    def test_incomplete_database(self):
+    def test_deleted_article_stays_deleted(self):
         self.seed_articles()
         with app.app_context():
             db = get_db()
             db.execute("DELETE FROM articles WHERE title = ?", (sample_articles[-1]["title"],))
             db.commit()
-        self.assertEqual(len(self.get_articles()), 5)
         self.seed_articles()
-        self.assertEqual(len(self.get_articles()), 6)
+        self.assertEqual(len(self.get_articles()), 5)
         with app.app_context():
             self.assertIsNotNone(get_db().execute("SELECT id FROM users WHERE id = ?", (self.user_id,)).fetchone())
 
-    def test_existing_article_update(self):
+    def test_existing_article_update_is_preserved(self):
         self.seed_articles()
         original = self.get_articles()[0]
         with app.app_context():
             db = get_db()
-            db.execute("UPDATE articles SET summary = ? WHERE id = ?", ("Outdated summary", original["id"]))
+            db.execute("UPDATE articles SET summary = ? WHERE id = ?", ("Admin summary", original["id"]))
             db.commit()
         self.seed_articles()
         updated = self.get_articles()[0]
         self.assertEqual(updated["id"], original["id"])
-        self.assertEqual(updated["summary"], original["summary"])
+        self.assertEqual(updated["summary"], "Admin summary")
 
-    def test_legacy_title_migration(self):
+    def test_legacy_catalog_is_preserved(self):
         self.seed_articles()
-        new_title = "The Risks of Online Gambling for Your Family"
-        old_title = "Beware of Fake Websites Impersonating OJK Anti-Scam Services"
         with app.app_context():
             db = get_db()
-            row = db.execute("SELECT id FROM articles WHERE title = ?", (new_title,)).fetchone()
-            self.assertIsNotNone(row)
-            article_id = row["id"]
-            db.execute("UPDATE articles SET title = ? WHERE id = ?", (old_title, article_id))
+            db.execute("DROP TABLE news_metadata")
+            db.execute("UPDATE articles SET title = ? WHERE id = 1", ("Legacy admin title",))
             db.commit()
+        before = [dict(row) for row in self.get_articles()]
         self.seed_articles()
-        rows = self.get_articles()
-        self.assertEqual(len(rows), 6)
-        self.assertNotIn(old_title, {row["title"] for row in rows})
-        self.assertEqual(next(row["id"] for row in rows if row["title"] == new_title), article_id)
+        self.assertEqual([dict(row) for row in self.get_articles()], before)
 
     def test_news_requires_login(self):
         for path in ("/news/", "/news/1", "/news/?category=scam"):

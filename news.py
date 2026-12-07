@@ -282,11 +282,16 @@ def get_db_connection():
 
 
 def init_articles_table():
-    """Create the articles table aligned with TECHNICAL_CONTRACT.md Section 5."""
+    """Initialize schema and preserve any pre-existing article catalog."""
     conn, should_close = get_db_connection()
     try:
-        conn.execute(
-            """
+        conn.execute("BEGIN IMMEDIATE")
+        existing_tables = {
+            row[0] for row in conn.execute(
+                "SELECT name FROM sqlite_master WHERE type = 'table'"
+            )
+        }
+        conn.execute("""
             CREATE TABLE IF NOT EXISTS articles (
                 id INTEGER PRIMARY KEY,
                 title TEXT NOT NULL,
@@ -298,112 +303,72 @@ def init_articles_table():
                 published_at TEXT NOT NULL,
                 created_at TEXT DEFAULT CURRENT_TIMESTAMP
             )
-            """
-        )
-        conn.commit()
-    finally:
-        if should_close:
-            conn.close()
-
-
-
-
-def seed_sample_articles():
-    """Synchronize curated articles without deleting user data."""
-
-    conn, should_close = get_db_connection()
-
-    legacy_titles = {
-        "Beware of Fake Websites Impersonating OJK Anti-Scam Services":
-            "The Risks of Online Gambling for Your Family",
-
-        "Komdigi Acts Against 2.1 Million Online Gambling Contents":
-            "Recognize and Avoid Online Gambling Promotions",
-    }
-
-    try:
-        conn.execute("BEGIN IMMEDIATE")
-
-        # Migrate the two revised starter articles.
-        for old_title, new_title in legacy_titles.items():
+        """)
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS news_metadata (
+                key TEXT PRIMARY KEY,
+                value TEXT NOT NULL
+            )
+        """)
+        # A legacy catalog belongs to the admin, even if intentionally empty.
+        if "articles" in existing_tables and "news_metadata" not in existing_tables:
             conn.execute(
-                """
-                UPDATE articles
-                SET title = ?
-                WHERE title = ?
-                AND NOT EXISTS (
-                    SELECT 1
-                    FROM articles
-                    WHERE title = ?
-                )
-                """,
-                (new_title, old_title, new_title),
+                "INSERT INTO news_metadata VALUES (?, ?)",
+                ("starter_articles_initialized", "1"),
             )
-
-        # Update existing articles or insert missing articles.
-        for article in sample_articles:
-
-            existing_article = conn.execute(
-                """
-                SELECT id
-                FROM articles
-                WHERE title = ?
-                """,
-                (article["title"],),
-            ).fetchone()
-
-            article_values = (
-                article["category"],
-                article["summary"],
-                article["content"],
-                article["source_name"],
-                article["source_url"],
-                article["published_at"],
-            )
-
-            if existing_article is None:
-                conn.execute(
-                    """
-                    INSERT INTO articles (
-                        category,
-                        summary,
-                        content,
-                        source_name,
-                        source_url,
-                        published_at,
-                        title
-                    )
-                    VALUES (?, ?, ?, ?, ?, ?, ?)
-                    """,
-                    article_values + (article["title"],),
-                )
-
-            else:
-                conn.execute(
-                    """
-                    UPDATE articles
-                    SET category = ?,
-                        summary = ?,
-                        content = ?,
-                        source_name = ?,
-                        source_url = ?,
-                        published_at = ?
-                    WHERE id = ?
-                    """,
-                    article_values + (existing_article["id"],),
-                )
-
         conn.commit()
-
     except Exception:
         conn.rollback()
         raise
-
     finally:
         if should_close:
             conn.close()
 
 
+def seed_sample_articles():
+    """Insert starter articles once, atomically with a persistent marker."""
+    conn, should_close = get_db_connection()
+    try:
+        # Fast path: initialized databases need no write transaction.
+        metadata_exists = conn.execute(
+            "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?",
+            ("news_metadata",),
+        ).fetchone()
+        if metadata_exists and conn.execute(
+            "SELECT 1 FROM news_metadata WHERE key = ?",
+            ("starter_articles_initialized",),
+        ).fetchone():
+            return
+
+        init_articles_table()
+        conn.execute("BEGIN IMMEDIATE")
+        initialized = conn.execute(
+            "SELECT 1 FROM news_metadata WHERE key = ?",
+            ("starter_articles_initialized",),
+        ).fetchone()
+        if not initialized:
+            for article in sample_articles:
+                conn.execute("""
+                    INSERT INTO articles (title, category, summary, content,
+                        source_name, source_url, published_at)
+                    SELECT ?, ?, ?, ?, ?, ?, ?
+                    WHERE NOT EXISTS (SELECT 1 FROM articles WHERE title = ?)
+                """, (
+                    article["title"], article["category"], article["summary"],
+                    article["content"], article["source_name"], article["source_url"],
+                    article["published_at"], article["title"],
+                ))
+            conn.execute(
+                "INSERT INTO news_metadata VALUES (?, ?)",
+                ("starter_articles_initialized", "1"),
+            )
+        conn.commit()
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        if should_close:
+            conn.close()
 
 
 def format_published_date(date_text):
@@ -521,32 +486,10 @@ def collect_notice_messages():
 
 
 
-seeded_databases = set()
-
-
-def get_active_db_identity():
-    """Return (resolved_path, inode) for the active SQLite database file."""
-    if has_app_context() and current_app.config.get("DATABASE"):
-        db_path = os.path.abspath(current_app.config["DATABASE"])
-    else:
-        db_path = os.path.abspath(get_fallback_db_path())
-
-    try:
-        inode = os.stat(db_path).st_ino
-    except OSError:
-        inode = None
-    return (db_path, inode)
-
-
 @news_bp.before_request
 def prepare_articles_storage():
-    """Initialize article storage and synchronize starter articles once per DB."""
-    init_articles_table()
-    db_identity = get_active_db_identity()
-    if db_identity not in seeded_databases:
-        seed_sample_articles()
-        seeded_databases.add(db_identity)
-
+    """Initialize the catalog without overwriting admin changes."""
+    seed_sample_articles()
 
 
 @news_bp.route("/")
