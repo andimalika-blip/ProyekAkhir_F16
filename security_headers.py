@@ -1,5 +1,10 @@
 
+import os
+
 from flask import current_app, request
+
+
+HSTS_PRODUCTION_HEADER = "max-age=31536000; includeSubDomains"
 
 
 def apply_security_headers(response):
@@ -27,11 +32,32 @@ def apply_security_headers(response):
         "camera=(), microphone=(), geolocation=()"
     )
 
-    if current_app.config.get(
+    env_name = (
+        current_app.config.get("APP_ENVIRONMENT")
+        or os.environ.get("FLASK_ENV")
+        or os.environ.get("APP_ENV")
+        or "development"
+    ).strip().lower()
+    is_production = (env_name == "production")
+    hsts_enabled = current_app.config.get(
         "SECURITY_HSTS_ENABLED", False
-    ):
-        response.headers["Strict-Transport-Security"] = (
+    )
+
+    if is_production or request.is_secure or hsts_enabled:
+        default_hsts = (
             "max-age=86400"
+            if (
+                hsts_enabled
+                and not is_production
+                and "SECURITY_HSTS_VALUE" not in current_app.config
+            )
+            else HSTS_PRODUCTION_HEADER
+        )
+        response.headers["Strict-Transport-Security"] = (
+            current_app.config.get(
+                "SECURITY_HSTS_VALUE",
+                default_hsts
+            )
         )
 
     if request.endpoint != "static":

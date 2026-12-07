@@ -12,6 +12,7 @@ from flask import (
 )
 
 from flask_wtf.csrf import CSRFProtect, CSRFError
+from werkzeug.middleware.proxy_fix import ProxyFix
 
 from auth import auth_bp, login_required
 from learning import learning_bp
@@ -23,32 +24,69 @@ from security_headers import apply_security_headers
 
 app = Flask(__name__)
 
-is_production = (
-    os.environ.get("APP_ENV", "development") == "production"
-)
 
-app.config["SECRET_KEY"] = os.environ["SECRET_KEY"]
+def get_environment_name():
+    env_value = (
+        os.environ.get("FLASK_ENV")
+        or os.environ.get("APP_ENV")
+        or "development"
+    )
+    return env_value.strip().lower()
 
-app.config["DEBUG"] = not is_production
 
-app.config["SESSION_COOKIE_HTTPONLY"] = True
-app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
-app.config["SESSION_COOKIE_SECURE"] = is_production
+def configure_app(target_app=app):
+    base_wsgi_app = getattr(
+        target_app,
+        "_base_wsgi_app",
+        target_app.wsgi_app
+    )
+    target_app._base_wsgi_app = base_wsgi_app
 
-app.config["MAX_CONTENT_LENGTH"] = 1024 * 1024
-app.config["MAX_FORM_MEMORY_SIZE"] = 128 * 1024
-app.config["MAX_FORM_PARTS"] = 100
+    env_name = get_environment_name()
+    prod_mode = (env_name == "production")
 
-if is_production:
-    if len(app.config["SECRET_KEY"]) < 32:
-        raise RuntimeError(
-            "Production SECRET_KEY must contain "
-            "at least 32 characters."
+    target_app.config["APP_ENVIRONMENT"] = env_name
+    target_app.config["SECRET_KEY"] = os.environ["SECRET_KEY"]
+    target_app.debug = not prod_mode
+    target_app.config["DEBUG"] = not prod_mode
+
+    target_app.config["SESSION_COOKIE_HTTPONLY"] = True
+    target_app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+    target_app.config["SESSION_COOKIE_SECURE"] = prod_mode
+
+    target_app.config["MAX_CONTENT_LENGTH"] = 1024 * 1024
+    target_app.config["MAX_FORM_MEMORY_SIZE"] = 128 * 1024
+    target_app.config["MAX_FORM_PARTS"] = 100
+
+    if prod_mode:
+        if len(target_app.config["SECRET_KEY"]) < 32:
+            raise RuntimeError(
+                "Production SECRET_KEY must contain "
+                "at least 32 characters."
+            )
+
+    target_app.config["AUTH_RATE_LIMIT_ENABLED"] = prod_mode
+    target_app.config["TRUST_PYTHONANYWHERE_PROXY"] = False
+    target_app.config["SECURITY_HSTS_ENABLED"] = prod_mode
+    target_app.config["SECURITY_HSTS_VALUE"] = (
+        "max-age=31536000; includeSubDomains"
+    )
+
+    if prod_mode:
+        target_app.wsgi_app = ProxyFix(
+            base_wsgi_app,
+            x_for=1,
+            x_proto=1,
+            x_host=1,
+            x_prefix=1
         )
+    else:
+        target_app.wsgi_app = base_wsgi_app
 
-app.config["AUTH_RATE_LIMIT_ENABLED"] = is_production
-app.config["TRUST_PYTHONANYWHERE_PROXY"] = False
-app.config["SECURITY_HSTS_ENABLED"] = False
+    return prod_mode
+
+
+is_production = configure_app(app)
 
 csrf = CSRFProtect(app)
 
@@ -108,4 +146,4 @@ def handle_csrf_error(error):
 
 
 if __name__ == "__main__":
-    app.run(debug=not is_production)
+    app.run(debug=(get_environment_name() != "production"))
