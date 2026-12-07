@@ -1,0 +1,168 @@
+
+{% extends "base.html" %}
+
+{% block title %}Privacy Notice - Sahabat Lansia{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/privacy.css') }}">
+{% endblock %}
+
+{% block content %}
+<article class="privacy_page">
+    <header class="privacy_heading">
+        <p class="privacy_label">Your Privacy Matters</p>
+        <h1>Privacy Notice</h1>
+        <p>
+            Learn how Sahabat Lansia handles and protects
+            your personal information.
+        </p>
+        <p class="privacy_date">
+            Last updated: December 7, 2026
+        </p>
+    </header>
+
+    <section>
+        <h2>1. About Sahabat Lansia</h2>
+        <p>
+            Sahabat Lansia is an educational web application
+            designed to help older adults learn how to use
+            digital applications and stay safe online.
+            It was developed as a student project by Team F16.
+        </p>
+    </section>
+
+    <section>
+        <h2>2. Information We Collect</h2>
+        <p>Our application stores:</p>
+        <ul>
+            <li>Your username and account creation date.</li>
+            <li>A secure hash of your password.</li>
+            <li>Your account role and access permissions.</li>
+            <li>Session information required to keep you signed in.</li>
+            <li>
+                Pseudonymized network identifiers and authentication
+                attempt timestamps for security purposes.
+            </li>
+        </ul>
+        <p>
+            Our hosting provider may also collect technical
+            information, such as IP addresses and access logs.
+        </p>
+    </section>
+
+    <section>
+        <h2>3. How We Use Your Information</h2>
+        <ul>
+            <li>To create and manage your account.</li>
+            <li>To authenticate you when you sign in.</li>
+            <li>To provide access to educational content.</li>
+            <li>To prevent unauthorized access and abuse.</li>
+            <li>To maintain the security of the application.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>4. Cookies</h2>
+        <p>
+            We use essential session cookies to keep you signed
+            in and support application security.
+        </p>
+        <p>
+            Sahabat Lansia does not intentionally use
+            advertising or analytics tracking cookies.
+        </p>
+    </section>
+
+    <section>
+        <h2>5. Data Security</h2>
+        <p>
+            Passwords are stored as hashes rather than plain text.
+            We use access controls, request validation, and
+            authentication rate limiting to help protect your account.
+        </p>
+        <p>
+            No online service can guarantee absolute security.
+            Please use a strong password that you do not reuse
+            on other websites.
+        </p>
+    </section>
+
+    <section>
+        <h2>6. Information We Do Not Require</h2>
+        <p>
+            You do not need to provide your phone number,
+            banking information, national identity number,
+            or precise location to use Sahabat Lansia.
+        </p>
+        <p>
+            Our website does not request access to your camera,
+            microphone, or device location.
+        </p>
+    </section>
+
+    <section>
+        <h2>7. Data Sharing and External Websites</h2>
+        <p>
+            We do not sell your personal information or use it
+            for targeted advertising.
+        </p>
+        <p>
+            Our hosting provider processes technical information
+            necessary to operate the service. News articles may
+            contain links to external websites that have their
+            own privacy practices.
+        </p>
+    </section>
+
+    <section>
+        <h2>8. Data Retention</h2>
+        <p>
+            Account information is retained while your account
+            remains available in our database.
+        </p>
+        <p>
+            Authentication attempt records are subject to
+            expiration and periodic cleanup by the application.
+            Hosting logs and backups may follow separate
+            retention arrangements.
+        </p>
+    </section>
+
+    <section>
+        <h2>9. Your Privacy Requests</h2>
+        <p>
+            You may contact the project maintainers to request
+            access to, correction of, or deletion of your
+            account information.
+        </p>
+        <p>
+            Account deletion is currently handled manually
+            by the project maintainers.
+        </p>
+
+        <a href="https://github.com/andimalika-blip/ProyekAkhir_F16">
+            Contact the project maintainers
+        </a>
+
+        <p>
+            Please do not share passwords or other sensitive
+            personal information in public GitHub issues.
+        </p>
+    </section>
+
+    <section>
+        <h2>10. Changes to This Notice</h2>
+        <p>
+            We may update this notice when the application
+            or its data handling practices change.
+        </p>
+    </section>
+
+    <a class="privacy_back"
+       href="{{ url_for('dashboard') if session.get('user_id')
+       else url_for('auth.login') }}">
+        Return to Sahabat Lansia
+    </a>
+</article>
+{% endblock %}

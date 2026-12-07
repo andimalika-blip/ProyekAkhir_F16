@@ -40,7 +40,14 @@
             {% endfor %}
         {% endwith %}
         {% block content %}{% endblock %}
-    </main>
-    {% block extra_js %}{% endblock %}
+
+<div class="site_privacy_link">
+    <a href="{{ url_for('privacy') }}">
+        Privacy Notice
+    </a>
+</div>
+</main>
+
+{% block extra_js %}{% endblock %}
 </body>
 </html>

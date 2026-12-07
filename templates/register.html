@@ -36,6 +36,11 @@
                     </div>
                 </div>
             </div>
+            <p class="account_privacy_notice">
+                Please read our
+                <a href="{{ url_for('privacy') }}">Privacy Notice</a>
+                to learn how we handle your information.
+            </p>
             <button type="submit" class="account_submit">Sign Up</button>
         </form>
         <a class="account_switch" href="{{ url_for('auth.login') }}">Log In</a>

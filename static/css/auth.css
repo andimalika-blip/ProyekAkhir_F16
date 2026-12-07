@@ -40,3 +40,15 @@
     .account_submit, .account_switch { font-weight: 700; }
     .account_switch { border: 1px solid #B4C9DB; min-height: 48px; }
 }
+.account_privacy_notice {
+    font-size: 15px;
+    line-height: 1.6;
+    color: inherit;
+}
+
+.account_privacy_notice a {
+    color: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}

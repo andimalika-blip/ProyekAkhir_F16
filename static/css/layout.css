@@ -43,3 +43,19 @@ body { min-height: 100vh; min-height: 100dvh; }
     .site_logout { min-height: 44px; padding: 10px 14px; border: 1px solid #B4C9DB; border-radius: 10px; font-size: 18px; font-weight: 700; }
     .site_main, .signed_in .site_main { padding: 40px var(--page_padding); }
 }
+.site_privacy_link {
+    display: flex;
+    justify-content: center;
+    margin-top: 24px;
+    padding: 16px 0;
+}
+
+.site_privacy_link a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 15px;
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}

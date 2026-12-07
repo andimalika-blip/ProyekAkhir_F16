@@ -83,6 +83,9 @@ def protect_modules():
 def dashboard():
     return render_template("dashboard.html")
 
+@app.route("/privacy")
+def privacy():
+    return render_template("privacy.html")
 
 @app.errorhandler(403)
 def forbidden(error):
