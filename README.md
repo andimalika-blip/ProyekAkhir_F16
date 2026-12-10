@@ -1,5 +1,11 @@
 # ProyekAkhir_F16
 
+## Live Application
+
+The deployed web application can be accessed online at:
+
+- **Login Page:** [https://muhridho.pythonanywhere.com/login](https://muhridho.pythonanywhere.com/login)
+
 ## Running the Application
 
 ### Windows PowerShell
@@ -69,3 +75,9 @@ to avoid modifying existing user records.
 - All POST forms must include a valid CSRF token.
 - Administrative routes must enforce admin authorization.
 - Flask debug mode is for local development only.
+
+## AI Usage Declaration
+
+Documentation regarding the use of Artificial Intelligence (AI) tools during the development of this project is available at:
+
+- **AI Usage Statement:** [https://docs.google.com/document/d/1H62SnMEj-j09wWkptb1_G_wyjSFDKjSWyGlvemGbJc8/edit?usp=sharing](https://docs.google.com/document/d/1H62SnMEj-j09wWkptb1_G_wyjSFDKjSWyGlvemGbJc8/edit?usp=sharing)
